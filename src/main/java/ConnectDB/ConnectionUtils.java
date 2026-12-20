@@ -1,44 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package ConnectDB;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 
 /**
- *
- * @author nguyenminhnhut
+ * Điểm truy cập kết nối CSDL dùng chung cho toàn bộ DAO.
+ * Để kiểm tra kết nối từ dòng lệnh, dùng {@link Tools.DbHealthCheck}.
  */
-public class ConnectionUtils {
+public final class ConnectionUtils {
 
-       /**
-     *
-     * @return
-     * @throws SQLException
-     * @throws ClassNotFoundException
+    private ConnectionUtils() {
+    }
+
+    /**
+     * Mở một kết nối mới tới CSDL đang cấu hình. Người gọi chịu trách nhiệm đóng
+     * kết nối (khuyến nghị dùng try-with-resources).
      */
-   public static Connection getMyConnection() throws SQLException,
-          ClassNotFoundException {
-      // Sử dụng Oracle.
-      // Bạn có thể thay thế bởi Database nào đó.
-      return ConnectionOracle.getOracleConnection();
-  }
- 
-  //
-  // Test Connection ...
-  //
-  public static void main(String[] args) throws SQLException,
-          ClassNotFoundException {
- 
-      System.out.println("Get connection ... ");
- 
-      // Lấy ra đối tượng Connection kết nối vào database.
-      Connection conn = ConnectionUtils.getMyConnection();
- 
-      System.out.println("Get connection " + conn);
- 
-      System.out.println("Thành công!");
-  }
+    public static Connection getMyConnection() throws SQLException, ClassNotFoundException {
+        return ConnectionOracle.getOracleConnection();
+    }
 }

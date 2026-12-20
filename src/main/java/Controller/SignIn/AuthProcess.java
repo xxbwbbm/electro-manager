@@ -8,6 +8,11 @@ import java.util.UUID;
 
 public class AuthProcess {
 
+    /** Vai trò trả về sau khi xác thực. Nhân viên (có MA_NV) dùng giao diện quản trị. */
+    public static final String ROLE_ADMIN = "ADMIN";
+    public static final String ROLE_CUSTOMER = "CUSTOMER";
+    public static final String ROLE_INVALID = "INVALID";
+
     // 1. Generate and save token to DB, then save locally via TokenManager
     public static void generateAndSaveToken(long maTk) {
         String tokenValue = UUID.randomUUID().toString();

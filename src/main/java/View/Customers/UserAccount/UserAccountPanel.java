@@ -986,8 +986,6 @@ public class UserAccountPanel extends javax.swing.JPanel {
                 ((View.Admin.Main) window).setFullName(hoTen);
             } else if (window instanceof View.Customers.Main) {
                 ((View.Customers.Main) window).setFullName(hoTen);
-            } else if (window instanceof View.Employees.Main) {
-                ((View.Employees.Main) window).setFullName(hoTen);
             }
             
             loadProfileData();
