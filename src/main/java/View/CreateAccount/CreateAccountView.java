@@ -222,6 +222,16 @@ public class CreateAccountView extends javax.swing.JFrame {
             return;
         }
 
+        if (!username.trim().matches("^[A-Za-z0-9._@-]{4,50}$")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Tên đăng nhập 4–50 ký tự, chỉ gồm chữ không dấu, số và . _ @ -", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (password.trim().length() < 6) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Mật khẩu phải có ít nhất 6 ký tự!", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         // Tạo tài khoản và khách hàng vào DB
         Controller.CreateAccount.CreateAccountProcess process = new Controller.CreateAccount.CreateAccountProcess();
         

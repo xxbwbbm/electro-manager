@@ -23,6 +23,7 @@ public class SignInView extends javax.swing.JFrame {
         passwordField.putClientProperty("JTextField.placeholderText", "Mật khẩu");
         passwordField.putClientProperty("JTextField.showRevealButton", true);
         usernameField.putClientProperty("JTextField.showClearButton", true);
+        getRootPane().setDefaultButton(signInButton); // Enter = Đăng nhập
         
         signUpLink.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         forgottedPasswordLink.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -197,29 +198,58 @@ public class SignInView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void signInButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        String username = usernameField.getText();
+        String username = usernameField.getText().trim();
         String password = new String(passwordField.getPassword());
-        
+
         if (username.isEmpty() || password.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Vui lòng nhập đầy đủ tài khoản và mật khẩu!", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        Controller.SignIn.LoginProcess loginProcess = new Controller.SignIn.LoginProcess();
-        String role = loginProcess.loginProcess(username, password);
+        // Truy vấn CSDL trên luồng nền để giao diện không bị "đơ"
+        signInButton.setEnabled(false);
+        signInButton.setText("Đang đăng nhập...");
+        new javax.swing.SwingWorker<String, Void>() {
+            @Override
+            protected String doInBackground() {
+                return new Controller.SignIn.LoginProcess().loginProcess(username, password);
+            }
 
-        if ("CUSTOMER".equals(role)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Đăng nhập thành công!", "Thông báo", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            this.dispose();
-            // Open Customer Main View
-            new View.Customers.Main().setVisible(true);
-        } else if ("ADMIN".equals(role)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Đăng nhập thành công (Quản trị viên)!", "Thông báo", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            this.dispose();
-            // Open Admin Main View
-            new View.Admin.Main().setVisible(true);
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Tài khoản hoặc mật khẩu không chính xác!", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+            @Override
+            protected void done() {
+                signInButton.setEnabled(true);
+                signInButton.setText("Đăng nhập");
+                String role;
+                try {
+                    role = get();
+                } catch (Exception ex) {
+                    role = Controller.SignIn.LoginProcess.RESULT_ERROR;
+                }
+                onLoginResult(role);
+            }
+        }.execute();
+    }
+
+    private void onLoginResult(String role) {
+        switch (role) {
+            case Controller.SignIn.LoginProcess.ROLE_CUSTOMER:
+                this.dispose();
+                new View.Customers.Main().setVisible(true);
+                break;
+            case Controller.SignIn.LoginProcess.ROLE_ADMIN:
+                this.dispose();
+                new View.Admin.Main().setVisible(true);
+                break;
+            case Controller.SignIn.LoginProcess.RESULT_LOCKED:
+                javax.swing.JOptionPane.showMessageDialog(this, "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ cửa hàng để được hỗ trợ.", "Tài khoản bị khóa", javax.swing.JOptionPane.WARNING_MESSAGE);
+                break;
+            case Controller.SignIn.LoginProcess.RESULT_ERROR:
+                javax.swing.JOptionPane.showMessageDialog(this, "Không thể kết nối tới máy chủ. Vui lòng kiểm tra cấu hình CSDL hoặc thử lại sau.", "Lỗi hệ thống", javax.swing.JOptionPane.ERROR_MESSAGE);
+                break;
+            default:
+                javax.swing.JOptionPane.showMessageDialog(this, "Tài khoản hoặc mật khẩu không chính xác!", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+                passwordField.selectAll();
+                passwordField.requestFocusInWindow();
         }
     }
 

@@ -1,7 +1,7 @@
 package Common;
 
+import java.security.SecureRandom;
 import java.util.Properties;
-import java.util.Random;
 import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
@@ -10,68 +10,89 @@ import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 
-public class EmailService {
+/**
+ * Gửi email OTP qua Gmail SMTP. Tài khoản/App Password lấy từ cấu hình
+ * {@code mail.smtp.user} và {@code mail.smtp.password}.
+ */
+public final class EmailService {
 
+    /** Mục đích gửi OTP — quyết định tiêu đề và nội dung email. */
+    public enum Purpose {
+        REGISTER("Mã xác thực đăng ký tài khoản", "đăng ký tài khoản"),
+        RESET_PASSWORD("Mã xác thực đặt lại mật khẩu", "đặt lại mật khẩu");
 
-    // THAY THẾ BẰNG EMAIL VÀ MẬT KHẨU ỨNG DỤNG (APP PASSWORD) BÊN TRONG FILE APPLICATION.PROPERTIES
-    private static final String SMTP_USER = ConfigHelper.getProperty("mail.smtp.user"); 
-    private static final String SMTP_PASSWORD = ConfigHelper.getProperty("mail.smtp.password");
+        final String subject;
+        final String action;
+
+        Purpose(String subject, String action) {
+            this.subject = subject;
+            this.action = action;
+        }
+    }
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private EmailService() {
+    }
+
+    /** Giữ tương thích với code cũ: mặc định là OTP đăng ký. */
+    public static boolean sendOTP(String toEmail, String otp) {
+        return sendOTP(toEmail, otp, Purpose.REGISTER);
+    }
 
     /**
-     * Gửi email chứa mã OTP đến địa chỉ nhận.
-     * @param toEmail Email người nhận
-     * @param otp Mã xác thực
-     * @return true nếu gửi thành công, ngược lại false
+     * Gửi email chứa mã OTP.
+     *
+     * @return {@code true} nếu gửi thành công
      */
-    public static boolean sendOTP(String toEmail, String otp) {
-        // Cấu hình properties cho SMTP server của Google
+    public static boolean sendOTP(String toEmail, String otp, Purpose purpose) {
+        String user = ConfigHelper.getProperty("mail.smtp.user");
+        String password = ConfigHelper.getProperty("mail.smtp.password");
+        if (!ConfigHelper.isSet("mail.smtp.user") || password == null || password.isEmpty()) {
+            System.err.println("[Email] Chưa cấu hình mail.smtp.user / mail.smtp.password.");
+            return false;
+        }
+
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.host", "smtp.gmail.com");
-        props.put("mail.smtp.port", "587");
+        props.put("mail.smtp.host", ConfigHelper.getProperty("mail.smtp.host", "smtp.gmail.com"));
+        props.put("mail.smtp.port", ConfigHelper.getProperty("mail.smtp.port", "587"));
+        props.put("mail.smtp.connectiontimeout", "10000");
+        props.put("mail.smtp.timeout", "10000");
 
-        // Khởi tạo phiên làm việc (Session) với xác thực
-        Session session = Session.getInstance(props,
-            new javax.mail.Authenticator() {
-                protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(SMTP_USER, SMTP_PASSWORD);
-                }
-            });
+        Session session = Session.getInstance(props, new javax.mail.Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(user, password);
+            }
+        });
 
         try {
-            // Tạo thông điệp email
             Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(SMTP_USER));
+            message.setFrom(new InternetAddress(user));
             message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail));
-            message.setSubject("Mã xác thực đăng ký tài khoản (OTP)");
-            
-            // Nội dung email
-            String emailContent = "Xin chào,\n\n"
-                    + "Cảm ơn bạn đã đăng ký tài khoản. Đây là mã xác thực (OTP) của bạn:\n"
-                    + "Mã OTP: " + otp + "\n\n"
-                    + "Vui lòng không chia sẻ mã này cho bất kỳ ai.\n"
+            ((MimeMessage) message).setSubject(purpose.subject, "UTF-8");
+
+            int ttl = OtpVerifier.ttlMinutes();
+            String body = "Xin chào,\n\n"
+                    + "Bạn vừa yêu cầu " + purpose.action + ". Mã xác thực (OTP) của bạn là:\n\n"
+                    + "    " + otp + "\n\n"
+                    + "Mã có hiệu lực trong " + ttl + " phút. Vui lòng không chia sẻ mã này cho bất kỳ ai.\n"
+                    + "Nếu bạn không thực hiện yêu cầu này, hãy bỏ qua email.\n\n"
                     + "Trân trọng.";
-            message.setText(emailContent);
+            ((MimeMessage) message).setText(body, "UTF-8");
 
-            // Gửi email
             Transport.send(message);
-            System.out.println("Gửi OTP thành công tới: " + toEmail);
             return true;
-
         } catch (MessagingException e) {
-            e.printStackTrace();
+            System.err.println("[Email] Gửi OTP thất bại tới " + toEmail + ": " + e.getMessage());
             return false;
         }
     }
 
-    /**
-     * Tạo mã OTP ngẫu nhiên gồm 6 chữ số
-     * @return Chuỗi mã OTP
-     */
+    /** Sinh mã OTP 6 chữ số bằng bộ sinh số ngẫu nhiên an toàn mật mã. */
     public static String generateOTP() {
-        Random random = new Random();
-        int otp = 100000 + random.nextInt(900000); // Đảm bảo luôn có 6 chữ số
-        return String.valueOf(otp);
+        return String.valueOf(100000 + RANDOM.nextInt(900000));
     }
 }

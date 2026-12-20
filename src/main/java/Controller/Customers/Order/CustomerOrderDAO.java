@@ -10,6 +10,10 @@ import java.util.List;
 
 public class CustomerOrderDAO {
 
+    /** Chi nhánh xử lý đơn online và nhân viên ghi nhận mặc định (cấu hình được). */
+    private static final int ONLINE_BRANCH_ID = Common.ConfigHelper.getInt("store.online.branchId", 1);
+    private static final int ONLINE_EMPLOYEE_ID = Common.ConfigHelper.getInt("store.online.employeeId", 1);
+
     public static boolean placeOrder(long maKh, double discountPercent, double discountFixed, List<CartItem> items, String ptThanhToan, Integer maKm) throws Exception {
         if (items == null || items.isEmpty()) {
             throw new Exception("Giỏ hàng trống!");
@@ -20,9 +24,9 @@ public class CustomerOrderDAO {
             totalAmount += item.getTotalPrice();
         }
         
-        double discountAmount = (totalAmount * discountPercent) + discountFixed;
+        // Giảm giá không được vượt quá tổng tiền
+        double discountAmount = Math.min(totalAmount, Math.max(0, (totalAmount * discountPercent) + discountFixed));
         double finalAmount = totalAmount - discountAmount;
-        if (finalAmount < 0) finalAmount = 0;
 
         Connection con = null;
         try {
@@ -36,9 +40,10 @@ public class CustomerOrderDAO {
 
                 if (maBienThe > 0) {
                     // Check stock
-                    String checkStockSql = "SELECT SO_LUONG_TON FROM TON_KHO WHERE MA_BIENTHE = ? AND MA_CN = 1 FOR UPDATE";
+                    String checkStockSql = "SELECT SO_LUONG_TON FROM TON_KHO WHERE MA_BIENTHE = ? AND MA_CN = ? FOR UPDATE";
                     try (PreparedStatement ps = con.prepareStatement(checkStockSql)) {
                         ps.setLong(1, maBienThe);
+                        ps.setInt(2, ONLINE_BRANCH_ID);
                         try (ResultSet rs = ps.executeQuery()) {
                             if (rs.next()) {
                                 int currentStock = rs.getInt("SO_LUONG_TON");
@@ -52,10 +57,11 @@ public class CustomerOrderDAO {
                     }
 
                     // Deduct stock
-                    String updateStockSql = "UPDATE TON_KHO SET SO_LUONG_TON = SO_LUONG_TON - ? WHERE MA_BIENTHE = ? AND MA_CN = 1";
+                    String updateStockSql = "UPDATE TON_KHO SET SO_LUONG_TON = SO_LUONG_TON - ? WHERE MA_BIENTHE = ? AND MA_CN = ?";
                     try (PreparedStatement ps = con.prepareStatement(updateStockSql)) {
                         ps.setInt(1, reqQty);
                         ps.setLong(2, maBienThe);
+                        ps.setInt(3, ONLINE_BRANCH_ID);
                         ps.executeUpdate();
                     }
                 }
@@ -63,22 +69,24 @@ public class CustomerOrderDAO {
 
             // 2. Insert HOA_DON
             String insertHdSql = "INSERT INTO HOA_DON (MA_KH, MA_NV, MA_CN, TONG_TIEN, GIAM_GIA, THANH_TIEN, PHUONG_THUC_TT, TRANG_THAI, IS_DELETED, MA_KM) " +
-                                 "VALUES (?, 1, 1, ?, ?, ?, ?, 'Đang chuẩn bị hàng', 0, ?)";
+                                 "VALUES (?, ?, ?, ?, ?, ?, ?, 'Đang chuẩn bị hàng', 0, ?)";
             long newHdId = -1;
             try (PreparedStatement ps = con.prepareStatement(insertHdSql, new String[]{"MA_HD"})) {
                 if (maKh > 0) {
                     ps.setLong(1, maKh);
                 } else {
-                    ps.setNull(1, java.sql.Types.NUMERIC); // Guest checkout? Wait, column MA_KH can be null
+                    ps.setNull(1, java.sql.Types.NUMERIC); // khách vãng lai: MA_KH cho phép NULL
                 }
-                ps.setDouble(2, totalAmount);
-                ps.setDouble(3, discountAmount);
-                ps.setDouble(4, finalAmount);
-                ps.setString(5, ptThanhToan);
+                ps.setInt(2, ONLINE_EMPLOYEE_ID);
+                ps.setInt(3, ONLINE_BRANCH_ID);
+                ps.setDouble(4, totalAmount);
+                ps.setDouble(5, discountAmount);
+                ps.setDouble(6, finalAmount);
+                ps.setString(7, ptThanhToan);
                 if (maKm != null && maKm > 0) {
-                    ps.setInt(6, maKm);
+                    ps.setInt(8, maKm);
                 } else {
-                    ps.setNull(6, java.sql.Types.NUMERIC);
+                    ps.setNull(8, java.sql.Types.NUMERIC);
                 }
                 
                 ps.executeUpdate();
@@ -123,7 +131,10 @@ public class CustomerOrderDAO {
                 try (PreparedStatement psVi = con.prepareStatement(updateViSql)) {
                     psVi.setLong(1, maKh);
                     psVi.setInt(2, maKm);
-                    psVi.executeUpdate();
+                    // Voucher đã hết lượt (vd: dùng đồng thời ở phiên khác) → huỷ toàn bộ giao dịch
+                    if (psVi.executeUpdate() == 0) {
+                        throw new Exception("Voucher đã hết lượt sử dụng. Vui lòng chọn voucher khác.");
+                    }
                 }
             }
 

@@ -22,15 +22,16 @@ public class ForgottedPasswordProcess {
                        + "JOIN KHACH_HANG KH ON TK.MA_KH = KH.MA_KH "
                        + "WHERE TK.USERNAME = ? OR KH.EMAIL = ?";
             
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, input.trim());
-            ps.setString(2, input.trim());
-            
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                result = new String[2];
-                result[0] = rs.getString("EMAIL");
-                result[1] = rs.getString("USERNAME");
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, input.trim());
+                ps.setString(2, input.trim());
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        result = new String[2];
+                        result[0] = rs.getString("EMAIL");
+                        result[1] = rs.getString("USERNAME");
+                    }
+                }
             }
         } catch (Exception e) {
             System.out.println("Lỗi quá trình tìm kiếm tài khoản (Quên mật khẩu):");
@@ -49,15 +50,19 @@ public class ForgottedPasswordProcess {
         boolean isSuccess = false;
         try (Connection con = ConnectionUtils.getMyConnection()) {
             String sql = "UPDATE TAI_KHOAN SET PASSWORD_HASH = ? WHERE USERNAME = ?";
-            PreparedStatement ps = con.prepareStatement(sql);
-            
-            String hashedPassword = Common.HashUtil.hashPassword(newPassword.trim());
-            ps.setString(1, hashedPassword);
-            ps.setString(2, username.trim());
-            
-            int rowsAffected = ps.executeUpdate();
-            if (rowsAffected > 0) {
-                isSuccess = true;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, Common.HashUtil.hashPassword(newPassword.trim()));
+                ps.setString(2, username.trim());
+                isSuccess = ps.executeUpdate() > 0;
+            }
+            if (isSuccess) {
+                // Đổi mật khẩu → thu hồi mọi phiên đăng nhập cũ của tài khoản
+                String revoke = "UPDATE ACCOUNT_TOKEN SET TRANG_THAI = 'N' "
+                        + "WHERE MA_TK IN (SELECT MA_TK FROM TAI_KHOAN WHERE USERNAME = ?)";
+                try (PreparedStatement ps = con.prepareStatement(revoke)) {
+                    ps.setString(1, username.trim());
+                    ps.executeUpdate();
+                }
             }
         } catch (Exception e) {
             System.out.println("Lỗi cập nhật mật khẩu mới:");

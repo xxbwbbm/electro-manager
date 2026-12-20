@@ -16,7 +16,8 @@ public class GetRequestAccount extends javax.swing.JFrame {
     private String gmail;
     private String number;
     private String address;
-    private String expectedOtp;
+    /** Kiểm tra OTP có thời hạn và giới hạn số lần nhập sai. */
+    private Common.OtpVerifier otpVerifier = new Common.OtpVerifier(null);
 
     /**
      * Creates new form SignInView
@@ -33,7 +34,7 @@ public class GetRequestAccount extends javax.swing.JFrame {
         this.gmail = gmail;
         this.number = number;
         this.address = address;
-        this.expectedOtp = expectedOtp;
+        this.otpVerifier = new Common.OtpVerifier(expectedOtp);
         
         capchaField.putClientProperty("JTextField.placeholderText", "xxx-xxx");
         capchaField.putClientProperty("JTextField.showRevealButton", true);
@@ -227,8 +228,16 @@ public class GetRequestAccount extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Vui lòng nhập mã xác thực!", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (!enteredOtp.equals(this.expectedOtp)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Mã xác thực không chính xác!", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+        Common.OtpVerifier.Result result = otpVerifier.verify(enteredOtp);
+        if (result != Common.OtpVerifier.Result.OK) {
+            javax.swing.JOptionPane.showMessageDialog(this, result.message(otpVerifier.remainingAttempts()),
+                    "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+            if (result == Common.OtpVerifier.Result.WRONG) {
+                capchaField.selectAll();
+                capchaField.requestFocusInWindow();
+            } else {
+                nextButton.setEnabled(false);
+            }
             return;
         }
 

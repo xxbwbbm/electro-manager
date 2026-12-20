@@ -262,7 +262,7 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
 
         new Thread(() -> {
             String otp = Common.EmailService.generateOTP();
-            boolean sent = Common.EmailService.sendOTP(email, otp);
+            boolean sent = Common.EmailService.sendOTP(email, otp, Common.EmailService.Purpose.RESET_PASSWORD);
 
             javax.swing.SwingUtilities.invokeLater(() -> {
                 nextButton.setEnabled(true);

@@ -58,8 +58,8 @@ public class PermissionService {
 
         String tokenValue = Common.TokenManager.getLocalToken();
         if (tokenValue == null || tokenValue.isEmpty()) {
-            System.out.println("[PermissionService] Không tìm thấy token, cấp toàn quyền mặc định.");
-            isFullAccess = true;
+            // Fail-closed: chưa đăng nhập thì không có quyền nào (trước đây cấp toàn quyền).
+            System.err.println("[PermissionService] Không tìm thấy token — không cấp quyền.");
             return;
         }
 
@@ -110,16 +110,20 @@ public class PermissionService {
 
             System.out.println("[PermissionService] Đã load " + permissionCache.size() + " quyền.");
 
-            // Nếu không có quyền nào -> có thể là Admin hệ thống hoặc chưa cấu hình
+            // Tài khoản nhân viên chưa được gán vai trò nào.
+            // Mặc định (giữ hành vi cũ) coi là quản trị hệ thống; đặt
+            // permission.empty.fullAccess=false trong application.properties để khoá chặt.
             if (permissionCache.isEmpty()) {
-                System.out.println("[PermissionService] Không tìm thấy quyền trong DB, cấp toàn quyền.");
-                isFullAccess = true;
+                isFullAccess = Common.ConfigHelper.getBoolean("permission.empty.fullAccess", true);
+                System.err.println("[PermissionService] Tài khoản chưa được gán vai trò → "
+                        + (isFullAccess ? "cấp toàn quyền (permission.empty.fullAccess=true)." : "không cấp quyền."));
             }
 
         } catch (Exception ex) {
+            // Fail-closed: lỗi CSDL không được phép mở toàn quyền (trước đây cấp toàn quyền).
             System.err.println("[PermissionService] Lỗi load quyền: " + ex.getMessage());
-            // Fallback: cấp toàn quyền để tránh chặn người dùng
-            isFullAccess = true;
+            permissionCache = new LinkedHashMap<>();
+            isFullAccess = false;
         }
     }
 
@@ -135,25 +139,29 @@ public class PermissionService {
 
     /** @param tenChucNang là TEN_HIEN_THI trong bảng CHUC_NANG */
     public static boolean canView(String tenChucNang) {
-        if (isFullAccess || permissionCache == null) return true;
+        if (isFullAccess) return true;
+        if (permissionCache == null) return false;
         Permission p = permissionCache.get(tenChucNang.toLowerCase());
         return p != null && p.duocXem;
     }
 
     public static boolean canAdd(String tenChucNang) {
-        if (isFullAccess || permissionCache == null) return true;
+        if (isFullAccess) return true;
+        if (permissionCache == null) return false;
         Permission p = permissionCache.get(tenChucNang.toLowerCase());
         return p != null && p.duocThem;
     }
 
     public static boolean canEdit(String tenChucNang) {
-        if (isFullAccess || permissionCache == null) return true;
+        if (isFullAccess) return true;
+        if (permissionCache == null) return false;
         Permission p = permissionCache.get(tenChucNang.toLowerCase());
         return p != null && p.duocSua;
     }
 
     public static boolean canDelete(String tenChucNang) {
-        if (isFullAccess || permissionCache == null) return true;
+        if (isFullAccess) return true;
+        if (permissionCache == null) return false;
         Permission p = permissionCache.get(tenChucNang.toLowerCase());
         return p != null && p.duocXoa;
     }
@@ -164,7 +172,8 @@ public class PermissionService {
      */
     public static List<String> getViewableFeatures() {
         List<String> result = new ArrayList<>();
-        if (isFullAccess || permissionCache == null) return null; // null = toàn quyền
+        if (isFullAccess) return null; // null = toàn quyền
+        if (permissionCache == null) return result;
 
         for (Permission p : permissionCache.values()) {
             if (p.duocXem) {
@@ -179,7 +188,8 @@ public class PermissionService {
      * (bằng cách kiểm tra xem có đầy đủ 4 quyền XEM, THÊM, SỬA, XÓA đối với mục Chấm công)
      */
     public static boolean isAdminOrManager() {
-        if (isFullAccess || permissionCache == null) return true;
+        if (isFullAccess) return true;
+        if (permissionCache == null) return false;
         return canView("Cham cong") && canAdd("Cham cong") && canEdit("Cham cong") && canDelete("Cham cong");
     }
 

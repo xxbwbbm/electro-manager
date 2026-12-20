@@ -265,7 +265,7 @@ public class CreateUserView extends javax.swing.JFrame {
 
                 new Thread(() -> {
                         String otp = Common.EmailService.generateOTP();
-                        boolean sent = Common.EmailService.sendOTP(gmail, otp);
+                        boolean sent = Common.EmailService.sendOTP(gmail, otp, Common.EmailService.Purpose.REGISTER);
 
                         javax.swing.SwingUtilities.invokeLater(() -> {
                                 nextButton.setEnabled(true);
@@ -318,7 +318,8 @@ public class CreateUserView extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
     
     private void numberFieldActionPerformed(ActionEvent e) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        // Nhấn Enter ở ô số điện thoại = bấm "Tiếp theo" (trước đây ném UnsupportedOperationException)
+        nextButton.doClick();
     }
 
     private void addressComboBoxActionPerformed(ActionEvent e) {

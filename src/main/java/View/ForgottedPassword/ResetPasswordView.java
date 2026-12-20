@@ -189,6 +189,13 @@ public class ResetPasswordView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void nextButtonActionPerformed(java.awt.event.ActionEvent evt) {
+        if (this.username == null || this.username.isBlank()) {
+            // Chỉ vào được màn hình này sau khi xác thực OTP thành công
+            javax.swing.JOptionPane.showMessageDialog(this, "Phiên đặt lại mật khẩu không hợp lệ. Vui lòng thực hiện lại từ đầu.", "Lỗi", javax.swing.JOptionPane.ERROR_MESSAGE);
+            this.dispose();
+            new ForgottedPasswordView().setVisible(true);
+            return;
+        }
         String newPassword = new String(passwordField.getPassword());
         String repeatPassword = new String(repeatPasswordField.getPassword());
 
