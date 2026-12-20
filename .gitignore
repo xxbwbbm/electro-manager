@@ -1,38 +1,15 @@
-# ============================================================
-#  Build output
-# ============================================================
-target/
+ConnectDB/
+# Bỏ qua các file biên dịch
 *.class
-*.jar
-!/lib/**/*.jar
-*.war
-*.log
+target/
 
-# ============================================================
-#  Local configuration (chứa mật khẩu DB / SMTP — KHÔNG commit)
-#  Dùng file mẫu: config/application.properties.example
-# ============================================================
-application.properties
-config/application.properties
-.env
-
-# ============================================================
-#  IDE
-# ============================================================
+# Bỏ qua cấu hình của các IDE
 .idea/
-*.iml
-*.iws
 .vscode/
-nbproject/private/
+*.iml
 nbactions.xml
-nb-configuration.xml
-.settings/
-.classpath
-.project
+nbproject/
+ConnectDB/
 
-# ============================================================
-#  OS
-# ============================================================
-.DS_Store
-Thumbs.db
-desktop.ini
+*.sql
+*.md
