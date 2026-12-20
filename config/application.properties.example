@@ -1,0 +1,31 @@
+# =====================================================================
+#  Cấu hình ứng dụng — FILE MẪU
+#
+#  Cách dùng:
+#    1. Copy file này thành  config/application.properties
+#    2. Điền thông tin Oracle và tài khoản Gmail (App Password)
+#  File config/application.properties đã nằm trong .gitignore,
+#  tuyệt đối KHÔNG commit mật khẩu thật lên Git.
+#
+#  Thứ tự ưu tiên khi đọc cấu hình (cao -> thấp):
+#    1. Biến môi trường   (vd: DB_URL, DB_USERNAME, DB_PASSWORD, MAIL_SMTP_USER...)
+#    2. -Dapp.config=<đường dẫn>   hoặc  ./config/application.properties
+#    3. ./application.properties   (cạnh file .jar)
+#    4. classpath:application.properties   (src/main/resources — chỉ khi dev)
+# =====================================================================
+
+# ---------- Oracle Database ----------
+# Định dạng service name: jdbc:oracle:thin:@//<host>:<port>/<service>
+db.url=jdbc:oracle:thin:@//localhost:1521/XEPDB1
+db.username=YOUR_DB_USER
+db.password=YOUR_DB_PASSWORD
+
+# ---------- Gmail SMTP (gửi mã OTP) ----------
+# Tạo App Password tại: https://myaccount.google.com/apppasswords
+mail.smtp.user=your.account@gmail.com
+mail.smtp.password=xxxx xxxx xxxx xxxx
+
+# ---------- OTP ----------
+# Thời gian hiệu lực mã OTP (phút) và số lần nhập sai tối đa
+otp.ttl.minutes=5
+otp.max.attempts=5
