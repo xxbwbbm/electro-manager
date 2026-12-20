@@ -29,3 +29,12 @@ mail.smtp.password=xxxx xxxx xxxx xxxx
 # Thời gian hiệu lực mã OTP (phút) và số lần nhập sai tối đa
 otp.ttl.minutes=5
 otp.max.attempts=5
+
+# ---------- Nâng cao (không bắt buộc) ----------
+# Thời gian chờ mở kết nối CSDL (giây)
+db.login.timeout=10
+# Chi nhánh / nhân viên ghi nhận cho đơn hàng online của khách
+store.online.branchId=1
+store.online.employeeId=1
+# Nhân viên chưa được gán vai trò nào: true = toàn quyền (hành vi cũ), false = không có quyền
+permission.empty.fullAccess=true
