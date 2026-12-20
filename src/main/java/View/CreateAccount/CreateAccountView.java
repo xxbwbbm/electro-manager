@@ -21,12 +21,14 @@ public class CreateAccountView extends javax.swing.JFrame {
      */
     public CreateAccountView() {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, null, null);
         setLocationRelativeTo(null);
         setupUI();
     }
 
     public CreateAccountView(String fullname, String gmail, String number, String address) {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, null, null);
         setLocationRelativeTo(null);
         setupUI();
         this.fullname = fullname;
@@ -79,10 +81,10 @@ public class CreateAccountView extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(204, 153, 255));
+        setBackground(new java.awt.Color(238, 242, 255));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        jPanel1.setBackground(new java.awt.Color(204, 153, 255));
+        jPanel1.setBackground(new java.awt.Color(238, 242, 255));
 
         jPanel2.setRequestFocusEnabled(false);
         jPanel2.setVerifyInputWhenFocusTarget(false);
@@ -95,13 +97,13 @@ public class CreateAccountView extends javax.swing.JFrame {
 
         usernameField.addActionListener(this::usernameFieldActionPerformed);
 
-        signInLink.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        signInLink.setForeground(new java.awt.Color(204, 51, 255));
+        signInLink.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        signInLink.setForeground(new java.awt.Color(79, 70, 229));
         signInLink.setText("Đăng nhập");
 
         jLabel3.setText("Bạn đã có tài khoản?");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Roboto", 1, 24)); // NOI18N
         jLabel2.setText("Tạo tài khoản");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -261,7 +263,7 @@ public class CreateAccountView extends javax.swing.JFrame {
     public static void main(String args[]) {        
         // 1. Kích hoạt FlatLaf TẠI ĐÂY (Trước khi tạo Form)
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup(); 
+            Common.AppTheme.setup(); 
         } catch (Exception ex) {
             System.err.println("Không thể khởi tạo FlatLaf");
         }

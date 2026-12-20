@@ -24,8 +24,8 @@ public class WarrantyPanel extends javax.swing.JPanel {
     // UI Constants
     private final Color COLOR_BACKGROUND = Color.WHITE;
     private final Color COLOR_TEXT_DARK = new Color(50, 50, 50);
-    private final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 22);
-    private final Font FONT_NORMAL = new Font("Segoe UI", Font.PLAIN, 14);
+    private final Font FONT_TITLE = new Font("Roboto", Font.BOLD, 22);
+    private final Font FONT_NORMAL = new Font("Roboto", Font.PLAIN, 14);
 
     public WarrantyPanel() {
         initComponents();
@@ -124,10 +124,10 @@ public class WarrantyPanel extends javax.swing.JPanel {
 
         dataTable = new JTable(tableModel);
         dataTable.setRowHeight(35);
-        dataTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
+        dataTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 14));
         dataTable.getTableHeader().setBackground(new Color(240, 240, 240));
         dataTable.getTableHeader().setOpaque(false);
-        dataTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dataTable.setFont(new Font("Roboto", Font.PLAIN, 14));
         dataTable.setShowVerticalLines(false);
         dataTable.setIntercellSpacing(new Dimension(0, 0));
 
@@ -140,7 +140,7 @@ public class WarrantyPanel extends javax.swing.JPanel {
                 
                 label.setOpaque(true);
                 label.setHorizontalAlignment(SwingConstants.CENTER);
-                label.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                label.setFont(new Font("Roboto", Font.BOLD, 12));
                 
                 if (status.equals("Hiệu lực")) {
                     label.setBackground(new Color(200, 240, 200));

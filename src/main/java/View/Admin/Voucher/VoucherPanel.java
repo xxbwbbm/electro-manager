@@ -37,7 +37,7 @@ class StatusBadgeRenderer extends DefaultTableCellRenderer {
         String status = value != null ? value.toString() : "Vô hiệu lực";
         JLabel label = new JLabel(status);
         label.setHorizontalAlignment(SwingConstants.CENTER);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        label.setFont(new Font("Roboto", Font.BOLD, 13));
         label.setOpaque(true);
 
         if (isSelected) {
@@ -136,11 +136,11 @@ public class VoucherPanel extends JPanel {
         JPanel leftHeader = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
         leftHeader.setOpaque(false);
         lblTitle = new JLabel("Quản lý khuyến mãi");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(15, 23, 42));
         
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
         
         leftHeader.add(lblTitle);
@@ -203,7 +203,7 @@ public class VoucherPanel extends JPanel {
 
         txtSearch = new JTextField("Tìm khuyến mãi...");
         txtSearch.setBorder(null);
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 15));
         txtSearch.setForeground(Color.GRAY);
         txtSearch.setSelectionColor(new Color(210, 160, 205));
         txtSearch.setSelectedTextColor(Color.WHITE);
@@ -233,13 +233,13 @@ public class VoucherPanel extends JPanel {
         // Table
         dataTable = new JTable();
         dataTable.setRowHeight(50);
-        dataTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dataTable.setFont(new Font("Roboto", Font.PLAIN, 14));
         dataTable.setBackground(Color.WHITE);
         dataTable.setShowVerticalLines(false);
         dataTable.setShowHorizontalLines(true);
         dataTable.setGridColor(new Color(241, 245, 249));
-        dataTable.setSelectionBackground(new Color(245, 235, 250));
-        dataTable.setSelectionForeground(new Color(142, 68, 173));
+        dataTable.setSelectionBackground(new Color(238, 242, 255));
+        dataTable.setSelectionForeground(new Color(79, 70, 229));
 
         updateTableStructure();
 
@@ -328,7 +328,7 @@ public class VoucherPanel extends JPanel {
 
         dataTable.getTableHeader().setPreferredSize(new Dimension(0, 45));
         dataTable.getTableHeader().setBackground(Color.WHITE);
-        dataTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        dataTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 13));
         dataTable.getTableHeader().setForeground(new Color(100, 116, 139));
         dataTable.getTableHeader().setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(226, 232, 240)));
     }
@@ -660,8 +660,8 @@ public class VoucherPanel extends JPanel {
             spNgayBD.setEditor(new JSpinner.DateEditor(spNgayBD, "dd/MM/yyyy HH:mm"));
             spNgayKT.setEditor(new JSpinner.DateEditor(spNgayKT, "dd/MM/yyyy HH:mm"));
 
-            Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-            Font fieldFont = new Font("Segoe UI", Font.PLAIN, 14);
+            Font labelFont = new Font("Roboto", Font.BOLD, 13);
+            Font fieldFont = new Font("Roboto", Font.PLAIN, 14);
 
             int row = 0;
             gbc.gridy = row++; gbc.gridwidth = 2;
@@ -800,8 +800,8 @@ public class VoucherPanel extends JPanel {
             gbc.insets = new Insets(8, 0, 8, 0);
             gbc.weightx = 1.0;
 
-            Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-            Font fieldFont = new Font("Segoe UI", Font.PLAIN, 14);
+            Font labelFont = new Font("Roboto", Font.BOLD, 13);
+            Font fieldFont = new Font("Roboto", Font.PLAIN, 14);
 
             gbc.gridy = 0; JLabel lbl1 = new JLabel("Tên Loại"); lbl1.setFont(labelFont); content.add(lbl1, gbc);
             gbc.gridy = 1; txtTen.setFont(fieldFont); txtTen.setPreferredSize(new Dimension(0, 35)); content.add(txtTen, gbc);

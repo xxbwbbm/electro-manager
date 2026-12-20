@@ -24,11 +24,13 @@ public class GetRequestAccount extends javax.swing.JFrame {
      */
     public GetRequestAccount() {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, null, null);
         setLocationRelativeTo(null);
     }
 
     public GetRequestAccount(String fullname, String gmail, String number, String address, String expectedOtp) {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, null, null);
         setLocationRelativeTo(null);
         this.fullname = fullname;
         this.gmail = gmail;
@@ -65,10 +67,10 @@ public class GetRequestAccount extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(204, 153, 255));
+        setBackground(new java.awt.Color(238, 242, 255));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        jPanel1.setBackground(new java.awt.Color(204, 153, 255));
+        jPanel1.setBackground(new java.awt.Color(238, 242, 255));
 
         jPanel2.setRequestFocusEnabled(false);
         jPanel2.setVerifyInputWhenFocusTarget(false);
@@ -79,7 +81,7 @@ public class GetRequestAccount extends javax.swing.JFrame {
         nextButton.setText("Tiếp Theo");
         nextButton.addActionListener(this::nextButtonActionPerformed);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Roboto", 1, 24)); // NOI18N
         jLabel2.setText("Mã xác thực");
 
         jTextArea1.setEditable(false);
@@ -100,8 +102,8 @@ public class GetRequestAccount extends javax.swing.JFrame {
 
         jLabel3.setText("Bạn đã có tài khoản?");
 
-        signInLink.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        signInLink.setForeground(new java.awt.Color(204, 51, 255));
+        signInLink.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        signInLink.setForeground(new java.awt.Color(79, 70, 229));
         signInLink.setText("Đăng nhập");
         signInLink.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -252,7 +254,7 @@ public class GetRequestAccount extends javax.swing.JFrame {
     public static void main(String args[]) {        
         // 1. Kích hoạt FlatLaf TẠI ĐÂY (Trước khi tạo Form)
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup(); 
+            Common.AppTheme.setup(); 
         } catch (Exception ex) {
             System.err.println("Không thể khởi tạo FlatLaf");
         }

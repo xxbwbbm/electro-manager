@@ -40,7 +40,7 @@ public class InfoProductPanel extends javax.swing.JPanel {
         jLabel2.setBackground(new java.awt.Color(238, 242, 255));
         jLabel2.setForeground(new java.awt.Color(79, 70, 229));
         jLabel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
-        jLabel2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+        jLabel2.setFont(new java.awt.Font("Roboto", java.awt.Font.BOLD, 16));
         jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -53,7 +53,7 @@ public class InfoProductPanel extends javax.swing.JPanel {
         jLabel3.setBackground(new java.awt.Color(79, 70, 229));
         jLabel3.setForeground(java.awt.Color.WHITE);
         jLabel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
-        jLabel3.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
+        jLabel3.setFont(new java.awt.Font("Roboto", java.awt.Font.BOLD, 16));
         jLabel3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel3.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -102,7 +102,7 @@ public class InfoProductPanel extends javax.swing.JPanel {
         
         java.text.DecimalFormat formatter = new java.text.DecimalFormat("###,###,###");
         priceField.setText(formatter.format(sp.getGiaBan()) + "₫");
-        priceField.setForeground(new java.awt.Color(220, 53, 69)); // Màu đỏ
+        priceField.setForeground(new java.awt.Color(220, 38, 38)); // Màu đỏ
         
         warantyInfo.setText("Bảo hành: " + sp.getThoiGianBh() + " tháng");
         
@@ -144,7 +144,7 @@ public class InfoProductPanel extends javax.swing.JPanel {
         if (variants != null && !variants.isEmpty()) {
             for (Model.BienTheSanPham variant : variants) {
                 javax.swing.JButton btnVariant = new javax.swing.JButton(variant.getTenBienThe());
-                btnVariant.setFont(new java.awt.Font("Segoe UI", 0, 14));
+                btnVariant.setFont(new java.awt.Font("Roboto", 0, 14));
                 btnVariant.setBackground(new java.awt.Color(255, 255, 255));
                 btnVariant.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
                 btnVariant.addActionListener(e -> {
@@ -155,7 +155,7 @@ public class InfoProductPanel extends javax.swing.JPanel {
             }
         } else {
             javax.swing.JLabel noVariantLabel = new javax.swing.JLabel("Không có biến thể");
-            noVariantLabel.setFont(new java.awt.Font("Segoe UI", 0, 14));
+            noVariantLabel.setFont(new java.awt.Font("Roboto", 0, 14));
             variatyPanel.add(noVariantLabel);
         }
         variatyPanel.revalidate();
@@ -189,11 +189,11 @@ public class InfoProductPanel extends javax.swing.JPanel {
         HeadingPanel.setBackground(new java.awt.Color(248, 249, 252));
 
         Delivery.setBackground(new java.awt.Color(255, 255, 255));
-        Delivery.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Delivery.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         Delivery.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Default/Icon/stock.png"))); // NOI18N
         Delivery.setText("Giỏ hàng");
 
-        tabName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tabName.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         tabName.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Default/Icon/back-vector.png"))); // NOI18N
         tabName.setText("Trở về");
 
@@ -222,20 +222,20 @@ public class InfoProductPanel extends javax.swing.JPanel {
 
         DashboardPanel.setBackground(new java.awt.Color(248, 249, 252));
 
-        productName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        productName.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         productName.setText("Tên sản phẩm");
 
-        priceField.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        priceField.setFont(new java.awt.Font("Roboto", 0, 24)); // NOI18N
         priceField.setText("Giá");
 
         warantyInfo.setText("Chú thích bảo hành");
 
         descrpieField.setText("Mô tả");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         jLabel2.setText("Thêm vào giỏ hàng");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         jLabel3.setText("Đặt ngay");
 
         javax.swing.GroupLayout DashboardPanelLayout = new javax.swing.GroupLayout(DashboardPanel);

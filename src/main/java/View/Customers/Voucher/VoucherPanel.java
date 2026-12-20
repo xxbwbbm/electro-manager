@@ -96,7 +96,7 @@ public class VoucherPanel extends javax.swing.JPanel {
 
         // Left Title label (tab name) instead of welcome text
         JLabel lblTitle = new JLabel("Khuyến mãi");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(30, 41, 59));
         pnlHeader.add(lblTitle, BorderLayout.WEST);
 
@@ -106,7 +106,7 @@ public class VoucherPanel extends javax.swing.JPanel {
 
         // Create "Ví của tôi" (My Wallet) button next to points badge
         JButton btnMyWallet = new JButton("Ví của tôi");
-        btnMyWallet.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        btnMyWallet.setFont(new Font("Roboto", Font.BOLD, 13));
         btnMyWallet.setBackground(Color.WHITE);
         btnMyWallet.setForeground(SHOPEE_ORANGE);
         btnMyWallet.setBorder(BorderFactory.createCompoundBorder(
@@ -145,19 +145,19 @@ public class VoucherPanel extends javax.swing.JPanel {
         gbc.weightx = 1.0;
 
         JLabel lblPointsTitle = new JLabel("ĐIỂM TÍCH LŨY CỦA BẠN");
-        lblPointsTitle.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblPointsTitle.setFont(new Font("Roboto", Font.BOLD, 11));
         lblPointsTitle.setForeground(GOLD_DARK);
         gbc.gridy = 0;
         pnlRewardCard.add(lblPointsTitle, gbc);
 
         lblPointsVal = new JLabel("0 xu");
-        lblPointsVal.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblPointsVal.setFont(new Font("Roboto", Font.BOLD, 22));
         lblPointsVal.setForeground(new Color(120, 66, 18)); // Deep bronze brown
         gbc.gridy = 1;
         pnlRewardCard.add(lblPointsVal, gbc);
 
         lblMemberRank = new JLabel("HẠNG THÀNH VIÊN");
-        lblMemberRank.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        lblMemberRank.setFont(new Font("Roboto", Font.BOLD, 10));
         gbc.gridy = 2;
         pnlRewardCard.add(lblMemberRank, gbc);
 
@@ -232,12 +232,12 @@ public class VoucherPanel extends javax.swing.JPanel {
         headerPanel.setBorder(new EmptyBorder(15, 20, 15, 20));
 
         JLabel lblWalletTitle = new JLabel("Ví Khuyến Mãi Của Tôi");
-        lblWalletTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblWalletTitle.setFont(new Font("Roboto", Font.BOLD, 18));
         lblWalletTitle.setForeground(TEXT_DARK);
         headerPanel.add(lblWalletTitle, BorderLayout.WEST);
 
         JLabel lblPointsBadge = new JLabel("🪙 " + DF.format(customerProfile.diemTichLuy) + " xu");
-        lblPointsBadge.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblPointsBadge.setFont(new Font("Roboto", Font.BOLD, 14));
         lblPointsBadge.setForeground(GOLD_DARK);
         headerPanel.add(lblPointsBadge, BorderLayout.EAST);
 
@@ -279,7 +279,7 @@ public class VoucherPanel extends javax.swing.JPanel {
         footerPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, CARD_BORDER));
 
         JButton btnClose = new JButton("Đóng");
-        btnClose.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        btnClose.setFont(new Font("Roboto", Font.BOLD, 13));
         btnClose.setForeground(Color.WHITE);
         btnClose.setBackground(SHOPEE_ORANGE);
         btnClose.setFocusPainted(false);
@@ -301,7 +301,7 @@ public class VoucherPanel extends javax.swing.JPanel {
         placeholder.setPreferredSize(new Dimension(500, 200));
 
         JLabel lbl = new JLabel(text, SwingConstants.CENTER);
-        lbl.setFont(new Font("Segoe UI", Font.ITALIC, 14));
+        lbl.setFont(new Font("Roboto", Font.ITALIC, 14));
         lbl.setForeground(TEXT_MUTED);
         placeholder.add(lbl);
 
@@ -359,13 +359,13 @@ public class VoucherPanel extends javax.swing.JPanel {
         }
 
         JLabel lblVal = new JLabel(valueStr, SwingConstants.CENTER);
-        lblVal.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        lblVal.setFont(new Font("Roboto", Font.BOLD, 26));
         lblVal.setForeground(isWallet ? TEXT_MUTED : SHOPEE_ORANGE);
         gbc.gridy = 0;
         pnlStub.add(lblVal, gbc);
 
         JLabel lblUnit = new JLabel(unitStr, SwingConstants.CENTER);
-        lblUnit.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        lblUnit.setFont(new Font("Roboto", Font.BOLD, 10));
         lblUnit.setForeground(TEXT_MUTED);
         gbc.gridy = 1;
         pnlStub.add(lblUnit, gbc);
@@ -384,7 +384,7 @@ public class VoucherPanel extends javax.swing.JPanel {
 
         // Title
         JLabel lblTitle = new JLabel(tenKM);
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 13));
         lblTitle.setForeground(TEXT_DARK);
         gbcMain.gridy = 0;
         pnlMain.add(lblTitle, gbcMain);
@@ -392,7 +392,7 @@ public class VoucherPanel extends javax.swing.JPanel {
         // Description / Expiry
         String dateStr = ngayKT != null ? SDF.format(ngayKT) : "Không giới hạn";
         JLabel lblExpiry = new JLabel("HSD: " + dateStr);
-        lblExpiry.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        lblExpiry.setFont(new Font("Roboto", Font.PLAIN, 11));
         lblExpiry.setForeground(TEXT_MUTED);
         gbcMain.gridy = 1;
         gbcMain.insets = new Insets(2, 0, 0, 0);
@@ -400,10 +400,10 @@ public class VoucherPanel extends javax.swing.JPanel {
 
         // Secondary Info: Point Requirement or Quantity Owned
         JLabel lblInfo = new JLabel();
-        lblInfo.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblInfo.setFont(new Font("Roboto", Font.BOLD, 11));
         if (isWallet) {
             lblInfo.setText("Đã có: " + soLuongSoHuu + " lượt sử dụng");
-            lblInfo.setForeground(new Color(40, 167, 69)); // Healthy green
+            lblInfo.setForeground(new Color(22, 163, 74)); // Healthy green
         } else {
             lblInfo.setText("🪙 " + diemDoi + " điểm  |  Còn lại: " + soLuongCL);
             lblInfo.setForeground(GOLD_DARK);
@@ -419,8 +419,8 @@ public class VoucherPanel extends javax.swing.JPanel {
 
         // Details label acts like a hyperlink
         JLabel lblRules = new JLabel("<html><u>Thể lệ</u></html>");
-        lblRules.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        lblRules.setForeground(new Color(0, 123, 255));
+        lblRules.setFont(new Font("Roboto", Font.PLAIN, 11));
+        lblRules.setForeground(new Color(79, 70, 229));
         lblRules.setCursor(new Cursor(Cursor.HAND_CURSOR));
         lblRules.addMouseListener(new MouseAdapter() {
             @Override
@@ -432,14 +432,14 @@ public class VoucherPanel extends javax.swing.JPanel {
 
         // Big action button (Đổi mã or Sử dụng)
         JButton btnAction = new JButton();
-        btnAction.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        btnAction.setFont(new Font("Roboto", Font.BOLD, 11));
         btnAction.setFocusPainted(false);
         btnAction.setBorderPainted(false);
         btnAction.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         if (isWallet) {
             btnAction.setText("Dùng ngay");
-            btnAction.setBackground(new Color(0, 123, 255));
+            btnAction.setBackground(new Color(79, 70, 229));
             btnAction.setForeground(Color.WHITE);
             btnAction.addActionListener(e -> {
                 JOptionPane.showMessageDialog(this, 

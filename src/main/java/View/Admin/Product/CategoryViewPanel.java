@@ -35,10 +35,10 @@ public class CategoryViewPanel extends JPanel {
         JPanel leftHeader = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
         leftHeader.setOpaque(false);
         JLabel lblTitle = new JLabel("Danh sách loại sản phẩm");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 18));
         lblTitle.setForeground(new Color(15, 23, 42));
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
         leftHeader.add(lblTitle);
         leftHeader.add(lblLastUpdate);
@@ -87,7 +87,7 @@ public class CategoryViewPanel extends JPanel {
 
         txtSearch = new JTextField("Tìm kiếm loại sản phẩm...");
         txtSearch.setBorder(null);
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 15));
         txtSearch.setForeground(Color.GRAY);
         txtSearch.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent e) {
@@ -119,12 +119,12 @@ public class CategoryViewPanel extends JPanel {
 
         dataTable = new JTable(tableModel);
         dataTable.setRowHeight(60);
-        dataTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dataTable.setFont(new Font("Roboto", Font.PLAIN, 14));
         dataTable.setBackground(Color.WHITE);
         dataTable.setShowVerticalLines(false);
         dataTable.setShowHorizontalLines(true);
         dataTable.setGridColor(new Color(241, 245, 249));
-        dataTable.setSelectionBackground(new Color(245, 235, 250));
+        dataTable.setSelectionBackground(new Color(238, 242, 255));
         dataTable.setSelectionForeground(new Color(15, 23, 42));
 
         dataTable.getColumnModel().getColumn(0).setPreferredWidth(40);
@@ -145,7 +145,7 @@ public class CategoryViewPanel extends JPanel {
 
         dataTable.getTableHeader().setPreferredSize(new Dimension(0, 45));
         dataTable.getTableHeader().setBackground(Color.WHITE);
-        dataTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        dataTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 13));
 
         // Double click to view details (skip checkbox col 0 and action col 5)
         dataTable.addMouseListener(new MouseAdapter() {
@@ -359,8 +359,8 @@ public class CategoryViewPanel extends JPanel {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
 
-            Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-            Font fieldFont = new Font("Segoe UI", Font.PLAIN, 14);
+            Font labelFont = new Font("Roboto", Font.BOLD, 13);
+            Font fieldFont = new Font("Roboto", Font.PLAIN, 14);
 
             // Row 0: Label Tên
             gbc.gridy = 0; gbc.insets = new Insets(0, 0, 4, 0);

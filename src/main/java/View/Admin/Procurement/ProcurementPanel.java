@@ -125,11 +125,11 @@ public class ProcurementPanel extends javax.swing.JPanel {
         // ---- Title bar ----
         JPanel titleBar = new JPanel(new BorderLayout());
         titleBar.setPreferredSize(new Dimension(0, 56));
-        titleBar.setBackground(isEdit ? new Color(0, 123, 255) : new Color(40, 167, 69));
+        titleBar.setBackground(isEdit ? new Color(79, 70, 229) : new Color(22, 163, 74));
         titleBar.setBorder(new EmptyBorder(0, 24, 0, 24));
 
         JLabel lblDialogTitle = new JLabel(isEdit ? "Chỉnh sửa hóa đơn #" + maHd : "Thêm hóa đơn mới");
-        lblDialogTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        lblDialogTitle.setFont(new Font("Roboto", Font.BOLD, 17));
         lblDialogTitle.setForeground(Color.WHITE);
         titleBar.add(lblDialogTitle, BorderLayout.WEST);
         mainPanel.add(titleBar, BorderLayout.NORTH);
@@ -158,7 +158,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
         dlgTxtThanhTien.setBackground(new Color(241, 245, 249));
 
         // Style all combos and textfields
-        Font fieldFont = new Font("Segoe UI", Font.PLAIN, 14);
+        Font fieldFont = new Font("Roboto", Font.PLAIN, 14);
         Dimension fieldSize = new Dimension(230, 34);
         JComponent[] fields = {dlgCbKhachHang, dlgCbNhanVien, dlgCbChiNhanh, dlgCbKhuyenMai, 
                               dlgCbPhuongThuc, dlgCbTrangThai, dlgTxtTongTien, dlgTxtGiamGia, dlgTxtThanhTien};
@@ -167,7 +167,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
             f.setPreferredSize(fieldSize);
         }
 
-        Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
+        Font labelFont = new Font("Roboto", Font.BOLD, 13);
         Color labelColor = new Color(51, 65, 85);
 
         // Row 0
@@ -214,7 +214,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
 
         // Row 6
         gbc.gridx = 0; gbc.gridy = 6; gbc.weightx = 0;
-        JLabel l7 = new JLabel("Thành tiền"); l7.setFont(labelFont); l7.setForeground(new Color(40, 167, 69));
+        JLabel l7 = new JLabel("Thành tiền"); l7.setFont(labelFont); l7.setForeground(new Color(22, 163, 74));
         formPanel.add(l7, gbc);
         gbc.gridx = 1; gbc.weightx = 1.0;
         formPanel.add(dlgTxtThanhTien, gbc);
@@ -244,7 +244,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
         detailTable.getTableHeader().setReorderingAllowed(false);
         JScrollPane detailScroll = new JScrollPane(detailTable);
         detailScroll.setPreferredSize(new Dimension(550, 150));
-        detailScroll.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(200, 200, 200)), "Danh sách sản phẩm trong đơn", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.TOP, new Font("Segoe UI", Font.BOLD, 12), new Color(100, 100, 100)));
+        detailScroll.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(200, 200, 200)), "Danh sách sản phẩm trong đơn", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.TOP, new Font("Roboto", Font.BOLD, 12), new Color(100, 100, 100)));
         formPanel.add(detailScroll, gbc);
         gbc.gridwidth = 1; gbc.weighty = 0; // reset
 
@@ -437,11 +437,11 @@ public class ProcurementPanel extends javax.swing.JPanel {
         leftHeader.setOpaque(false);
 
         JLabel lblTitle = new JLabel("Quản lý hóa đơn bán hàng");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(30, 41, 59));
 
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
 
         leftHeader.add(lblTitle);
@@ -453,7 +453,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
         String[] statusFilterItems = {"Tất cả trạng thái", "Hoàn thành", "Đang xử lý", "Đang chuẩn bị hàng", "Chờ thanh toán", "Đã hủy"};
         cbFilter = new JComboBox<>(statusFilterItems);
         cbFilter.setPreferredSize(new Dimension(180, 35));
-        cbFilter.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbFilter.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         JButton btnRefresh = new JButton("Cập nhật");
         UIUtils.styleButton(btnRefresh);
@@ -489,9 +489,9 @@ public class ProcurementPanel extends javax.swing.JPanel {
 
         dataTable = new JTable(tableModel);
         dataTable.setRowHeight(45);
-        dataTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        dataTable.setSelectionBackground(new Color(245, 235, 250));
-        dataTable.setSelectionForeground(new Color(142, 68, 173));
+        dataTable.setFont(new Font("Roboto", Font.PLAIN, 14));
+        dataTable.setSelectionBackground(new Color(238, 242, 255));
+        dataTable.setSelectionForeground(new Color(79, 70, 229));
 
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(tableModel);
         dataTable.setRowSorter(sorter);
@@ -503,13 +503,13 @@ public class ProcurementPanel extends javax.swing.JPanel {
         JPanel searchPanel = new JPanel(new BorderLayout());
         searchPanel.setBackground(Color.WHITE);
         searchPanel.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(175, 122, 197), 1),
+            BorderFactory.createLineBorder(new Color(129, 140, 248), 1),
             BorderFactory.createEmptyBorder(5, 15, 5, 15)
         ));
 
         txtSearch = new JTextField("Tìm kiếm theo Mã HD, Khách hàng, Mã nhân viên...");
         txtSearch.setBorder(null);
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 15));
         txtSearch.setForeground(Color.GRAY);
         txtSearch.addFocusListener(new FocusAdapter() {
             @Override public void focusGained(FocusEvent e) {
@@ -543,7 +543,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
         // Table header styling
         dataTable.getTableHeader().setPreferredSize(new Dimension(0, 45));
         dataTable.getTableHeader().setBackground(Color.WHITE);
-        dataTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        dataTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 13));
         dataTable.getTableHeader().setForeground(new Color(100, 116, 139));
 
         class CenteredHeaderRenderer implements javax.swing.table.TableCellRenderer {
@@ -556,7 +556,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
                 Component c = delegate.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                 if (c instanceof JLabel) {
                     ((JLabel) c).setHorizontalAlignment(SwingConstants.CENTER);
-                    ((JLabel) c).setFont(new Font("Segoe UI", Font.BOLD, 13));
+                    ((JLabel) c).setFont(new Font("Roboto", Font.BOLD, 13));
                 }
                 return c;
             }
@@ -593,7 +593,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
                 JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                 label.setHorizontalAlignment(SwingConstants.CENTER);
-                label.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                label.setFont(new Font("Roboto", Font.BOLD, 12));
                 String status = value != null ? value.toString() : "";
                 if (!isSelected) {
                     switch (status) {
@@ -607,7 +607,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
                             label.setForeground(new Color(147, 51, 234));
                             break;
                         case "Chờ thanh toán":
-                            label.setForeground(new Color(37, 99, 235));
+                            label.setForeground(new Color(79, 70, 229));
                             break;
                         case "Đã hủy":
                             label.setForeground(new Color(220, 38, 38));
@@ -646,7 +646,7 @@ public class ProcurementPanel extends javax.swing.JPanel {
         dataTable.getColumnModel().getColumn(8).setCellEditor(new OrderActionCellEditor());
 
         JScrollPane scrollPane = new JScrollPane(dataTable);
-        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(175, 122, 197), 2));
+        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(129, 140, 248), 2));
         scrollPane.getViewport().setBackground(Color.WHITE);
 
         centerPanel.add(scrollPane, BorderLayout.CENTER);

@@ -40,8 +40,8 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
     private JLabel lblTongSP, lblTongDVLK, lblGiamGia, lblThanhTien;
 
     private static final DecimalFormat DF = new DecimalFormat("#,###");
-    private static final Color PURPLE_MAIN = new Color(142, 68, 173);
-    private static final Color PURPLE_BORDER = new Color(175, 122, 197);
+    private static final Color PURPLE_MAIN = new Color(79, 70, 229);
+    private static final Color PURPLE_BORDER = new Color(129, 140, 248);
     private static final Color BG_COLOR = new Color(245, 247, 250);
 
     public CreateInvoicePanel() {
@@ -60,7 +60,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         headerPanel.setOpaque(false);
         headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(226, 232, 240)));
         JLabel lblTitle = new JLabel("Tạo Đơn Đặt Hàng Mới");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 22));
         lblTitle.setForeground(new Color(30, 41, 59));
         lblTitle.setBorder(new EmptyBorder(0, 0, 10, 0));
         headerPanel.add(lblTitle, BorderLayout.WEST);
@@ -96,7 +96,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         rowSP.add(lblSP, BorderLayout.WEST);
         
         txtSearchSP = new JTextField();
-        txtSearchSP.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtSearchSP.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtSearchSP.setPreferredSize(new Dimension(0, 35));
         txtSearchSP.setToolTipText("Nhập Tên sản phẩm hoặc Serial/IMEI rồi ấn Enter");
         txtSearchSP.putClientProperty("JTextField.placeholderText", " Nhập tên sản phẩm hoặc Serial/IMEI để tìm kiếm...");
@@ -122,7 +122,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         centerDV.setOpaque(false);
 
         cbServices = new JComboBox<>();
-        cbServices.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbServices.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbServices.setPreferredSize(new Dimension(140, 35));
         cbServices.addActionListener(e -> {
             if (cbServices.getSelectedIndex() > 0) {
@@ -135,7 +135,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
 
         JPanel pnlBtns = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         pnlBtns.setOpaque(false);
-        JButton btnAddDV = createFlatButton("+ Thêm DV", new Color(59, 130, 246));
+        JButton btnAddDV = createFlatButton("+ Thêm DV", new Color(99, 102, 241));
         btnAddDV.setPreferredSize(new Dimension(120, 35));
         btnAddDV.addActionListener(e -> addServiceOrRepair());
         
@@ -200,7 +200,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
 
         g.gridx = 1; g.weightx = 0.5;
         txtPhone = new JTextField();
-        txtPhone.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtPhone.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtPhone.setPreferredSize(new Dimension(0, 35));
         card.add(txtPhone, g);
 
@@ -217,7 +217,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         g.gridx = 4; g.weightx = 0.5;
         txtCustomerName = new JTextField();
         txtCustomerName.setEditable(false);
-        txtCustomerName.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        txtCustomerName.setFont(new Font("Roboto", Font.BOLD, 14));
         txtCustomerName.setPreferredSize(new Dimension(0, 35));
         txtCustomerName.setBackground(new Color(241, 245, 249));
         card.add(txtCustomerName, g);
@@ -241,7 +241,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         JPanel totalCard = createCard("Tóm tắt thanh toán");
         totalCard.setLayout(new BoxLayout(totalCard, BoxLayout.Y_AXIS));
 
-        Font fNormal = new Font("Segoe UI", Font.PLAIN, 14);
+        Font fNormal = new Font("Roboto", Font.PLAIN, 14);
 
         lblTongSP = new JLabel("0đ", SwingConstants.RIGHT);
         lblTongDVLK = new JLabel("0đ", SwingConstants.RIGHT);
@@ -251,7 +251,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         lblTongSP.setFont(fNormal);
         lblTongDVLK.setFont(fNormal);
         lblGiamGia.setFont(fNormal); lblGiamGia.setForeground(new Color(220, 38, 38));
-        lblThanhTien.setFont(new Font("Segoe UI", Font.BOLD, 22)); lblThanhTien.setForeground(PURPLE_MAIN);
+        lblThanhTien.setFont(new Font("Roboto", Font.BOLD, 22)); lblThanhTien.setForeground(PURPLE_MAIN);
 
         totalCard.add(makeTotalRow("Tiền sản phẩm:", lblTongSP));
         totalCard.add(Box.createVerticalStrut(10));
@@ -269,7 +269,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         totalCard.add(promoPanel);
         
         lblPromoResult = new JLabel(" ", SwingConstants.RIGHT);
-        lblPromoResult.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+        lblPromoResult.setFont(new Font("Roboto", Font.ITALIC, 12));
         lblPromoResult.setAlignmentX(Component.RIGHT_ALIGNMENT);
         totalCard.add(lblPromoResult);
 
@@ -290,7 +290,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         actionPanel.setOpaque(false);
         
         JButton btnSave = new JButton("TẠO ĐƠN HÀNG");
-        btnSave.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        btnSave.setFont(new Font("Roboto", Font.BOLD, 16));
         btnSave.setBackground(PURPLE_MAIN);
         btnSave.setForeground(Color.WHITE);
         btnSave.setFocusPainted(false);
@@ -317,10 +317,10 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         p.setOpaque(false);
         p.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
         JLabel lbl = new JLabel(labelText);
-        lbl.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        lbl.setFont(new Font("Roboto", Font.PLAIN, 14));
         lbl.setForeground(new Color(71, 85, 105));
         if (labelText.equals("THÀNH TIỀN:")) {
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 16));
             lbl.setForeground(new Color(30, 41, 59));
         }
         p.add(lbl, BorderLayout.WEST);
@@ -444,7 +444,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         pnlHeader.setBackground(Color.WHITE);
         pnlHeader.setBorder(new EmptyBorder(15, 20, 10, 20));
         JLabel lblTitle = new JLabel("TẠO PHIẾU SỬA CHỮA");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 22));
         lblTitle.setForeground(PURPLE_MAIN);
         pnlHeader.add(lblTitle, BorderLayout.WEST);
         dialog.add(pnlHeader, BorderLayout.NORTH);
@@ -464,7 +464,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         pnlForm.add(makeLabel("Mô tả lỗi / Yêu cầu:"), g);
         g.gridx = 1; g.weightx = 1.0;
         JTextField txtMoTa = new JTextField();
-        txtMoTa.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtMoTa.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtMoTa.setPreferredSize(new Dimension(0, 35));
         pnlForm.add(txtMoTa, g);
         
@@ -472,7 +472,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         pnlForm.add(makeLabel("Tiền công sửa (VNĐ):"), g);
         g.gridx = 1; g.weightx = 1.0;
         JTextField txtGiaCuoc = new JTextField("0");
-        txtGiaCuoc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtGiaCuoc.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtGiaCuoc.setPreferredSize(new Dimension(0, 35));
         pnlForm.add(txtGiaCuoc, g);
         pnlContent.add(pnlForm, BorderLayout.NORTH);
@@ -485,7 +485,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         JPanel pnlSearchPart = new JPanel(new BorderLayout(8, 0));
         pnlSearchPart.setOpaque(false);
         JTextField txtSearchPart = new JTextField();
-        txtSearchPart.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtSearchPart.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtSearchPart.setPreferredSize(new Dimension(0, 35));
         txtSearchPart.putClientProperty("JTextField.placeholderText", " Nhập mã hoặc tên linh kiện...");
         JButton btnAddPart = createFlatButton("Tìm & Thêm LK", new Color(16, 185, 129));
@@ -529,7 +529,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
             private int rowToDelete = -1;
             {
                 btn = new JButton("X");
-                btn.setFont(new Font("Segoe UI", Font.BOLD, 16));
+                btn.setFont(new Font("Roboto", Font.BOLD, 16));
                 btn.setForeground(new Color(220, 38, 38));
                 btn.setBorderPainted(false); btn.setContentAreaFilled(false);
                 btn.addActionListener(e -> { rowToDelete = partTable.getSelectedRow(); fireEditingStopped(); });
@@ -830,7 +830,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         card.setBackground(Color.WHITE);
         TitledBorder tb = BorderFactory.createTitledBorder(
             BorderFactory.createLineBorder(new Color(226, 232, 240), 1, true), " " + title + " ");
-        tb.setTitleFont(new Font("Segoe UI", Font.BOLD, 14));
+        tb.setTitleFont(new Font("Roboto", Font.BOLD, 14));
         tb.setTitleColor(new Color(71, 85, 105));
         card.setBorder(BorderFactory.createCompoundBorder(tb, new EmptyBorder(10, 10, 10, 10)));
         return card;
@@ -838,14 +838,14 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
 
     private JLabel makeLabel(String text) {
         JLabel l = new JLabel(text);
-        l.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        l.setFont(new Font("Roboto", Font.PLAIN, 14));
         l.setForeground(new Color(71, 85, 105));
         return l;
     }
 
     private JButton createFlatButton(String text, Color bg) {
         JButton btn = new JButton(text);
-        btn.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        btn.setFont(new Font("Roboto", Font.BOLD, 14));
         btn.setBackground(bg);
         btn.setForeground(Color.WHITE);
         btn.setFocusPainted(false);
@@ -857,13 +857,13 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
     private JTable buildTable(DefaultTableModel model) {
         JTable table = new JTable(model);
         table.setRowHeight(38);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        table.setFont(new Font("Roboto", Font.PLAIN, 14));
         table.setShowHorizontalLines(true);
         table.setShowVerticalLines(false);
         table.setGridColor(new Color(241, 245, 249));
         table.setSelectionBackground(new Color(248, 250, 252));
         table.setSelectionForeground(Color.BLACK);
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        table.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 13));
         table.getTableHeader().setBackground(new Color(241, 245, 249));
         table.getTableHeader().setForeground(new Color(71, 85, 105));
         table.getTableHeader().setPreferredSize(new Dimension(0, 35));
@@ -906,7 +906,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
     static class DeleteBtnRenderer extends DefaultTableCellRenderer {
         @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
             JLabel lbl = new JLabel("X", SwingConstants.CENTER);
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 16));
             lbl.setForeground(new Color(220, 38, 38));
             lbl.setOpaque(true);
             lbl.setBackground(s ? new Color(248, 250, 252) : Color.WHITE);
@@ -921,7 +921,7 @@ public class CreateInvoicePanel extends javax.swing.JPanel {
         DeleteBtnEditor(JTable tbl, DefaultTableModel mdl, Runnable onDeleted) {
             super(new JCheckBox());
             btn = new JButton("X");
-            btn.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            btn.setFont(new Font("Roboto", Font.BOLD, 16));
             btn.setForeground(new Color(220, 38, 38));
             btn.setBorderPainted(false); btn.setContentAreaFilled(false);
             btn.addActionListener(e -> {

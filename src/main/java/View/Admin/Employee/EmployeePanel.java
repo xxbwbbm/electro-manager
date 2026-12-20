@@ -43,7 +43,7 @@ public class EmployeePanel extends JPanel {
         header.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
 
         JLabel title = new JLabel("Quản lý nhân viên");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        title.setFont(new Font("Roboto", Font.BOLD, 20));
         title.setForeground(new Color(30, 41, 59));
 
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
@@ -51,7 +51,7 @@ public class EmployeePanel extends JPanel {
 
         txtSearch = new JTextField(18);
         txtSearch.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Tìm theo mã NV, tên, SĐT, email...");
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 13));
         txtSearch.setPreferredSize(new Dimension(220, 34));
         txtSearch.addKeyListener(new KeyAdapter() {
             @Override public void keyReleased(KeyEvent e) { searchData(); }
@@ -69,7 +69,7 @@ public class EmployeePanel extends JPanel {
         btnRefresh.addActionListener(e -> loadData());
 
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
 
         right.add(txtSearch);
@@ -101,7 +101,7 @@ public class EmployeePanel extends JPanel {
         };
 
         table = new JTable(tableModel);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.setFont(new Font("Roboto", Font.PLAIN, 13));
         table.setRowHeight(40);
         table.setShowVerticalLines(false);
         table.setGridColor(new Color(241, 245, 249));
@@ -109,7 +109,7 @@ public class EmployeePanel extends JPanel {
         table.setSelectionForeground(new Color(30, 41, 59));
 
         JTableHeader hdr = table.getTableHeader();
-        hdr.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        hdr.setFont(new Font("Roboto", Font.BOLD, 12));
         hdr.setBackground(new Color(248, 250, 252));
         hdr.setForeground(new Color(71, 85, 105));
         hdr.setBorder(new MatteBorder(0, 0, 1, 0, new Color(226, 232, 240)));
@@ -237,24 +237,24 @@ public class EmployeePanel extends JPanel {
         content.setBorder(new EmptyBorder(24, 28, 24, 28));
 
         JLabel dlgTitle = new JLabel("Thêm nhân viên mới");
-        dlgTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        dlgTitle.setFont(new Font("Roboto", Font.BOLD, 17));
         dlgTitle.setForeground(new Color(30, 41, 59));
         dlgTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // ── Thông tin nhân viên ──
         JLabel lblSection1 = new JLabel("Thông tin nhân viên");
-        lblSection1.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblSection1.setFont(new Font("Roboto", Font.BOLD, 13));
         lblSection1.setForeground(new Color(100, 116, 139));
         lblSection1.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblSection1.setBorder(new EmptyBorder(6, 0, 4, 0));
 
         JLabel lblChiNhanh = new JLabel("Chi nhánh *");
-        lblChiNhanh.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblChiNhanh.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblChiNhanh.setForeground(new Color(71, 85, 105));
         lblChiNhanh.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JComboBox<String> cbChiNhanh = new JComboBox<>();
-        cbChiNhanh.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbChiNhanh.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbChiNhanh.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         cbChiNhanh.setAlignmentX(Component.LEFT_ALIGNMENT);
         for (Object[] cn : chiNhanhList) {
@@ -273,18 +273,18 @@ public class EmployeePanel extends JPanel {
         tfNgayVaoLam.setText(today);
 
         JLabel lblTrangThai = new JLabel("Trạng thái");
-        lblTrangThai.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblTrangThai.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblTrangThai.setForeground(new Color(71, 85, 105));
         lblTrangThai.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JComboBox<String> cbTrangThai = new JComboBox<>(new String[]{"Đang làm việc", "Đã nghỉ việc"});
-        cbTrangThai.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbTrangThai.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbTrangThai.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         cbTrangThai.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // ── Tài khoản đăng nhập ──
         JLabel lblTK = new JLabel("Tài khoản đăng nhập (tùy chọn)");
-        lblTK.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lblTK.setFont(new Font("Roboto", Font.BOLD, 12));
         lblTK.setForeground(new Color(100, 116, 139));
         lblTK.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblTK.setBorder(new EmptyBorder(10, 0, 4, 0));
@@ -292,12 +292,12 @@ public class EmployeePanel extends JPanel {
         JTextField tfUser = makeField("Username");
         JPasswordField tfPass = new JPasswordField();
         tfPass.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Mật khẩu");
-        tfPass.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfPass.setFont(new Font("Roboto", Font.PLAIN, 13));
         tfPass.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         tfPass.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel lblRole = new JLabel("Vai trò");
-        lblRole.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lblRole.setFont(new Font("Roboto", Font.BOLD, 12));
         lblRole.setForeground(new Color(71, 85, 105));
         lblRole.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblRole.setBorder(new EmptyBorder(6, 0, 2, 0));
@@ -309,7 +309,7 @@ public class EmployeePanel extends JPanel {
         if (roleNames.isEmpty()) { roleNames.add("Quản lý"); roleNames.add("Nhân viên"); }
         for (String rn : roleNames) {
             JCheckBox cb = new JCheckBox(rn);
-            cb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            cb.setFont(new Font("Roboto", Font.PLAIN, 13));
             cb.setBackground(new Color(248, 250, 252));
             cb.setFocusPainted(false);
             roleCheckBoxes.add(cb);
@@ -495,7 +495,7 @@ public class EmployeePanel extends JPanel {
         content.setBorder(new EmptyBorder(24, 28, 24, 28));
 
         JLabel dlgTitle = new JLabel("Nhân viên #" + maNv);
-        dlgTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        dlgTitle.setFont(new Font("Roboto", Font.BOLD, 17));
         dlgTitle.setForeground(new Color(30, 41, 59));
         dlgTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -505,13 +505,13 @@ public class EmployeePanel extends JPanel {
         JTextField tfEmail = makeField("Email"); tfEmail.setText(str(data[5])); tfEmail.setEditable(false);
 
         JLabel lblTkSection = new JLabel("Thông tin tài khoản");
-        lblTkSection.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblTkSection.setFont(new Font("Roboto", Font.BOLD, 13));
         lblTkSection.setForeground(new Color(100, 116, 139));
         lblTkSection.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblTkSection.setBorder(new EmptyBorder(6, 0, 4, 0));
 
         JLabel lblTrangThai = new JLabel("Trạng thái: " + trangThaiTk);
-        lblTrangThai.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblTrangThai.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblTrangThai.setForeground("Hoạt động".equals(trangThaiTk) ? new Color(5, 150, 105) : new Color(220, 38, 38));
         lblTrangThai.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -521,13 +521,13 @@ public class EmployeePanel extends JPanel {
 
         JPasswordField tfNewPass = new JPasswordField();
         tfNewPass.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Mật khẩu mới (để trống nếu không đổi)");
-        tfNewPass.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfNewPass.setFont(new Font("Roboto", Font.PLAIN, 13));
         tfNewPass.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         tfNewPass.setAlignmentX(Component.LEFT_ALIGNMENT);
         tfNewPass.setEditable(false);
 
         JLabel lblRoleTitle = new JLabel("Vai trò");
-        lblRoleTitle.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lblRoleTitle.setFont(new Font("Roboto", Font.BOLD, 12));
         lblRoleTitle.setForeground(new Color(71, 85, 105));
         lblRoleTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblRoleTitle.setBorder(new EmptyBorder(6, 0, 2, 0));
@@ -543,7 +543,7 @@ public class EmployeePanel extends JPanel {
         if (roleNames.isEmpty()) { roleNames.add("Quản lý"); roleNames.add("Nhân viên"); }
         for (String rn : roleNames) {
             JCheckBox cb = new JCheckBox(rn);
-            cb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            cb.setFont(new Font("Roboto", Font.PLAIN, 13));
             cb.setBackground(new Color(248, 250, 252));
             cb.setFocusPainted(false);
             cb.setEnabled(false);
@@ -586,7 +586,7 @@ public class EmployeePanel extends JPanel {
         boolean isActive = "Hoạt động".equals(trangThaiTk);
         if (hasAccount) {
             btnToggle.setText(isActive ? "Khóa TK" : "Mở khóa TK");
-            btnToggle.setBackground(isActive ? new Color(220, 53, 69) : new Color(40, 167, 69));
+            btnToggle.setBackground(isActive ? new Color(220, 38, 38) : new Color(22, 163, 74));
         } else {
             btnToggle.setText("Chưa có TK");
             btnToggle.setBackground(new Color(148, 163, 184));
@@ -624,7 +624,7 @@ public class EmployeePanel extends JPanel {
                         cb.getParent().getParent().setBackground(new Color(255, 255, 240));
                 }
                 btnEdit.setText("Hoàn tất");
-                btnEdit.setBackground(new Color(40, 167, 69));
+                btnEdit.setBackground(new Color(22, 163, 74));
             } else {
                 String hoTen = tfHoTen.getText().trim();
                 String sdt = tfSdt.getText().trim();
@@ -680,7 +680,7 @@ public class EmployeePanel extends JPanel {
 
         JButton btnNghiViec = new JButton("Nghỉ việc");
         View.Admin.UIUtils.styleButton(btnNghiViec);
-        btnNghiViec.setBackground(new Color(220, 53, 69));
+        btnNghiViec.setBackground(new Color(220, 38, 38));
         btnNghiViec.addActionListener(e -> {
             int opt = JOptionPane.showConfirmDialog(dialog, 
                 "Bạn có chắc muốn cho nhân viên #" + maNv + " nghỉ việc? (Hành động này sẽ khóa tài khoản và không thể hoàn tác)", 
@@ -751,7 +751,7 @@ public class EmployeePanel extends JPanel {
     private JTextField makeField(String placeholder) {
         JTextField tf = new JTextField();
         tf.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeholder);
-        tf.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tf.setFont(new Font("Roboto", Font.PLAIN, 13));
         tf.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         tf.setAlignmentX(Component.LEFT_ALIGNMENT);
         return tf;
@@ -774,7 +774,7 @@ public class EmployeePanel extends JPanel {
             } else {
                 lbl.setForeground(new Color(148, 163, 184));
             }
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 12));
             return lbl;
         }
     }

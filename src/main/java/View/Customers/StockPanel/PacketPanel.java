@@ -51,7 +51,7 @@ public class PacketPanel extends javax.swing.JPanel {
         titleTextPanel.setOpaque(false);
 
         JLabel lblTitle = new JLabel("Giỏ hàng của bạn");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
 
         lblSub = new JLabel("Bạn có 0 sản phẩm trong giỏ hàng");
         lblSub.setForeground(Color.GRAY);
@@ -151,7 +151,7 @@ public class PacketPanel extends javax.swing.JPanel {
         promo.setMaximumSize(new Dimension(400, 80));
 
         cbPromo = new JComboBox<>();
-        cbPromo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        cbPromo.setFont(new Font("Roboto", Font.PLAIN, 14));
         cbPromo.setPreferredSize(new Dimension(0, 42));
         cbPromo.addItem(new VoucherItem(0, "Chọn mã giảm giá...", 0, ""));
         
@@ -177,7 +177,7 @@ public class PacketPanel extends javax.swing.JPanel {
             e.printStackTrace();
         }
         
-        GradientButton btnApply = new GradientButton("Áp dụng", new Color(0, 123, 255), new Color(51, 153, 255));
+        GradientButton btnApply = new GradientButton("Áp dụng", new Color(79, 70, 229), new Color(51, 153, 255));
         btnApply.setBorder(new EmptyBorder(5, 15, 5, 15));
         btnApply.addActionListener(e -> {
             VoucherItem selected = (VoucherItem) cbPromo.getSelectedItem();
@@ -221,9 +221,9 @@ public class PacketPanel extends javax.swing.JPanel {
         JPanel totalRow = new JPanel(new BorderLayout());
         totalRow.setOpaque(false);
         JLabel lblTotalText = new JLabel("Tổng cộng");
-        lblTotalText.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lblTotalText.setFont(new Font("Roboto", Font.BOLD, 16));
         lblTotalVal = new JLabel("0đ");
-        lblTotalVal.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblTotalVal.setFont(new Font("Roboto", Font.BOLD, 22));
         lblTotalVal.setForeground(new Color(26, 115, 232));
 
         totalRow.add(lblTotalText, BorderLayout.WEST);
@@ -234,7 +234,7 @@ public class PacketPanel extends javax.swing.JPanel {
         JPanel paymentHeader = new JPanel(new BorderLayout());
         paymentHeader.setOpaque(false);
         JLabel paymentTitle = new JLabel("Phương thức thanh toán");
-        paymentTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        paymentTitle.setFont(new Font("Roboto", Font.BOLD, 16));
         paymentHeader.add(paymentTitle, BorderLayout.WEST);
         innerSummary.add(paymentHeader);
         innerSummary.add(Box.createVerticalStrut(10));
@@ -255,8 +255,8 @@ public class PacketPanel extends javax.swing.JPanel {
         innerSummary.add(radioPanel);
         innerSummary.add(Box.createVerticalStrut(25));
 
-        GradientButton btnOrder = new GradientButton("Đặt hàng ngay", new Color(40, 167, 69), new Color(46, 204, 113));
-        btnOrder.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        GradientButton btnOrder = new GradientButton("Đặt hàng ngay", new Color(22, 163, 74), new Color(46, 204, 113));
+        btnOrder.setFont(new Font("Roboto", Font.BOLD, 18));
         btnOrder.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         btnOrder.addActionListener(e -> placeOrder());
         innerSummary.add(btnOrder);
@@ -328,7 +328,7 @@ public class PacketPanel extends javax.swing.JPanel {
             emptyPanel.setOpaque(false);
             emptyPanel.setBorder(new EmptyBorder(50, 20, 50, 20));
             JLabel emptyLabel = new JLabel("Chưa có sản phẩm");
-            emptyLabel.setFont(new Font("Segoe UI", Font.PLAIN, 18));
+            emptyLabel.setFont(new Font("Roboto", Font.PLAIN, 18));
             emptyLabel.setForeground(Color.GRAY);
             emptyPanel.add(emptyLabel);
             productPanel.add(emptyPanel);
@@ -349,26 +349,26 @@ public class PacketPanel extends javax.swing.JPanel {
                 info.setOpaque(false);
                 
                 JLabel nameLabel = new JLabel("<html><body style='width: 200px'>" + item.getProduct().getTenSp() + "</body></html>");
-                nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+                nameLabel.setFont(new Font("Roboto", Font.BOLD, 16));
                 info.add(nameLabel);
                 
                 if (item.getVariant() != null) {
                     JLabel varLabel = new JLabel("Phân loại: " + item.getVariant().getTenBienThe());
-                    varLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                    varLabel.setFont(new Font("Roboto", Font.PLAIN, 14));
                     varLabel.setForeground(Color.GRAY);
                     info.add(varLabel);
                 }
                 
                 JLabel priceLabel = new JLabel("Giá: " + formatter.format(item.getTotalPrice()) + "đ (SL: " + item.getQuantity() + ")");
-                priceLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
-                priceLabel.setForeground(new Color(220, 53, 69));
+                priceLabel.setFont(new Font("Roboto", Font.BOLD, 16));
+                priceLabel.setForeground(new Color(220, 38, 38));
                 info.add(priceLabel);
                 
                 JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
                 actionPanel.setOpaque(false);
                 JButton removeBtn = new JButton("Xóa");
                 removeBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                removeBtn.setBackground(new Color(220, 53, 69));
+                removeBtn.setBackground(new Color(220, 38, 38));
                 removeBtn.setForeground(Color.WHITE);
                 removeBtn.setFocusPainted(false);
                 removeBtn.setBorder(new EmptyBorder(5, 15, 5, 15));
@@ -399,7 +399,7 @@ public class PacketPanel extends javax.swing.JPanel {
     private TitledBorder createCardBorder(String title) {
         Border line = BorderFactory.createLineBorder(new Color(220, 220, 220), 1);
         TitledBorder border = BorderFactory.createTitledBorder(line, title);
-        border.setTitleFont(new Font("Segoe UI", Font.BOLD, 16));
+        border.setTitleFont(new Font("Roboto", Font.BOLD, 16));
         return border;
     }
 

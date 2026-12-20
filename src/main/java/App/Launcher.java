@@ -20,7 +20,7 @@ public final class Launcher {
 
     public static void main(String[] args) {
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup();
+            Common.AppTheme.setup();
         } catch (Exception ex) {
             System.err.println("Không thể khởi tạo FlatLaf: " + ex.getMessage());
         }

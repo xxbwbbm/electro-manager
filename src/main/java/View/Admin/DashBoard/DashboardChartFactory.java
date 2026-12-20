@@ -34,7 +34,7 @@ import org.jfree.data.general.DefaultPieDataset;
 public class DashboardChartFactory {
 
     // BI Color Palette
-    public static final Color PRIMARY     = new Color(37, 99, 235);   // Blue
+    public static final Color PRIMARY     = new Color(79, 70, 229);   // Blue
     public static final Color PRIMARY_LT  = new Color(99, 149, 255);  // Light Blue
     public static final Color SUCCESS     = new Color(5, 150, 105);   // Green
     public static final Color WARNING     = new Color(245, 158, 11);  // Amber
@@ -48,10 +48,10 @@ public class DashboardChartFactory {
     private static final Color AXIS_COLOR = new Color(148, 163, 184);
     private static final Color LABEL_COLOR= new Color(71, 85, 105);
 
-    private static final Font TITLE_FONT  = new Font("Segoe UI", Font.BOLD, 14);
-    private static final Font AXIS_FONT   = new Font("Segoe UI", Font.PLAIN, 11);
-    private static final Font TICK_FONT   = new Font("Segoe UI", Font.PLAIN, 10);
-    private static final Font LEGEND_FONT = new Font("Segoe UI", Font.PLAIN, 11);
+    private static final Font TITLE_FONT  = new Font("Roboto", Font.BOLD, 14);
+    private static final Font AXIS_FONT   = new Font("Roboto", Font.PLAIN, 11);
+    private static final Font TICK_FONT   = new Font("Roboto", Font.PLAIN, 10);
+    private static final Font LEGEND_FONT = new Font("Roboto", Font.PLAIN, 11);
 
     private static final Color[] PIE_COLORS = {
         PRIMARY, SUCCESS, WARNING, PURPLE, PINK, TEAL, INDIGO,
@@ -179,7 +179,7 @@ public class DashboardChartFactory {
         plot.setBackgroundPaint(BG_WHITE);
         plot.setOutlineVisible(false);
         plot.setShadowPaint(null);
-        plot.setLabelFont(new Font("Segoe UI", Font.PLAIN, 10));
+        plot.setLabelFont(new Font("Roboto", Font.PLAIN, 10));
         plot.setLabelPaint(LABEL_COLOR);
         plot.setLabelBackgroundPaint(new Color(255, 255, 255, 200));
         plot.setLabelOutlinePaint(null);
@@ -228,7 +228,7 @@ public class DashboardChartFactory {
         // Area renderer with gradient fill
         org.jfree.chart.renderer.category.AreaRenderer areaRenderer =
                 new org.jfree.chart.renderer.category.AreaRenderer();
-        areaRenderer.setSeriesPaint(0, new Color(37, 99, 235, 40));
+        areaRenderer.setSeriesPaint(0, new Color(79, 70, 229, 40));
         areaRenderer.setDefaultToolTipGenerator(new StandardCategoryToolTipGenerator(
                 "{1}: {2}", NumberFormat.getInstance(new Locale("vi", "VN"))));
 

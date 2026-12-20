@@ -35,7 +35,7 @@ public class ProductViewPanel extends JPanel {
         JPanel leftHeader = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
         leftHeader.setOpaque(false);
         JLabel lblTitle = new JLabel("Danh sách sản phẩm");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 18));
         lblTitle.setForeground(new Color(15, 23, 42));
         leftHeader.add(lblTitle);
 
@@ -99,12 +99,12 @@ public class ProductViewPanel extends JPanel {
 
         dataTable = new JTable(tableModel);
         dataTable.setRowHeight(60);
-        dataTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dataTable.setFont(new Font("Roboto", Font.PLAIN, 14));
         dataTable.setBackground(Color.WHITE);
         dataTable.setShowVerticalLines(false);
         dataTable.setShowHorizontalLines(true);
         dataTable.setGridColor(new Color(241, 245, 249));
-        dataTable.setSelectionBackground(new Color(245, 235, 250));
+        dataTable.setSelectionBackground(new Color(238, 242, 255));
         dataTable.setSelectionForeground(new Color(15, 23, 42));
 
         dataTable.getColumnModel().getColumn(0).setPreferredWidth(40);
@@ -390,8 +390,8 @@ public class ProductViewPanel extends JPanel {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
 
-            Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-            Font fieldFont = new Font("Segoe UI", Font.PLAIN, 14);
+            Font labelFont = new Font("Roboto", Font.BOLD, 13);
+            Font fieldFont = new Font("Roboto", Font.PLAIN, 14);
 
             String[][] fields = {
                 {"Tên sản phẩm"},

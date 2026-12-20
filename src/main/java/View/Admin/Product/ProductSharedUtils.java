@@ -58,7 +58,7 @@ public class ProductSharedUtils {
             panel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
             panel.add(iconLabel, BorderLayout.WEST);
             panel.add(textLabel, BorderLayout.CENTER);
-            textLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            textLabel.setFont(new Font("Roboto", Font.PLAIN, 14));
         }
 
         @Override
@@ -81,7 +81,7 @@ public class ProductSharedUtils {
             String status = value != null ? value.toString() : "Ngừng kinh doanh";
             JLabel label = new JLabel(status);
             label.setHorizontalAlignment(SwingConstants.CENTER);
-            label.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            label.setFont(new Font("Roboto", Font.BOLD, 13));
             label.setOpaque(false);
             
             if ("Đang kinh doanh".equalsIgnoreCase(status) || "Còn bán".equalsIgnoreCase(status) || "Còn hàng".equalsIgnoreCase(status)) {

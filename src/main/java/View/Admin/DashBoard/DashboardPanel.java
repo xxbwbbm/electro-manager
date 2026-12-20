@@ -36,7 +36,7 @@ public class DashboardPanel extends JPanel {
         header.setPreferredSize(new Dimension(0, 52));
 
         JLabel lblTitle = new JLabel("Tổng quan");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(30, 41, 59));
         lblTitle.setBorder(new EmptyBorder(0, 0, 0, 28));
 
@@ -59,7 +59,7 @@ public class DashboardPanel extends JPanel {
         JButton btn = new JButton(text);
         btn.setFocusPainted(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        btn.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        btn.setFont(new Font("Roboto", Font.PLAIN, 13));
         btn.setBackground(Color.WHITE);
         btn.setForeground(new Color(100, 116, 139));
         btn.setBorder(new EmptyBorder(16, 16, 14, 16));
@@ -71,13 +71,13 @@ public class DashboardPanel extends JPanel {
     private void activateTab(JButton active, String card) {
         for (JButton b : new JButton[]{btnDoanhThu, btnSpThinhHanh, btnThongKeDonHang}) {
             b.setForeground(new Color(100, 116, 139));
-            b.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            b.setFont(new Font("Roboto", Font.PLAIN, 13));
             b.setBorder(new EmptyBorder(16, 16, 14, 16));
         }
-        active.setForeground(new Color(37, 99, 235));
-        active.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        active.setForeground(new Color(79, 70, 229));
+        active.setFont(new Font("Roboto", Font.BOLD, 13));
         active.setBorder(new CompoundBorder(
-                new MatteBorder(0, 0, 2, 0, new Color(37, 99, 235)),
+                new MatteBorder(0, 0, 2, 0, new Color(79, 70, 229)),
                 new EmptyBorder(16, 16, 12, 16)));
         cardLayout.show(contentPanel, card);
     }

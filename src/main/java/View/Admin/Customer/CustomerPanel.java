@@ -41,7 +41,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         header.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
 
         JLabel title = new JLabel("Quản lý khách hàng");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        title.setFont(new Font("Roboto", Font.BOLD, 20));
         title.setForeground(new Color(30, 41, 59));
 
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
@@ -49,7 +49,7 @@ public class CustomerPanel extends javax.swing.JPanel {
 
         txtSearch = new JTextField(18);
         txtSearch.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Tìm theo mã KH, tên, SĐT, email...");
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 13));
         txtSearch.setPreferredSize(new Dimension(220, 34));
         txtSearch.addKeyListener(new KeyAdapter() {
             @Override public void keyReleased(KeyEvent e) { searchData(); }
@@ -65,7 +65,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         btnRefresh.addActionListener(e -> loadData());
 
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
 
         right.add(txtSearch);
@@ -95,7 +95,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         };
 
         table = new JTable(tableModel);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.setFont(new Font("Roboto", Font.PLAIN, 13));
         table.setRowHeight(40);
         table.setShowVerticalLines(false);
         table.setGridColor(new Color(241, 245, 249));
@@ -103,7 +103,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         table.setSelectionForeground(new Color(30, 41, 59));
 
         JTableHeader hdr = table.getTableHeader();
-        hdr.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        hdr.setFont(new Font("Roboto", Font.BOLD, 12));
         hdr.setBackground(new Color(248, 250, 252));
         hdr.setForeground(new Color(71, 85, 105));
         hdr.setBorder(new MatteBorder(0, 0, 1, 0, new Color(226, 232, 240)));
@@ -217,7 +217,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         content.setBorder(new EmptyBorder(24, 28, 24, 28));
 
         JLabel dlgTitle = new JLabel("Thêm khách hàng mới");
-        dlgTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        dlgTitle.setFont(new Font("Roboto", Font.BOLD, 17));
         dlgTitle.setForeground(new Color(30, 41, 59));
         dlgTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -227,7 +227,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         JTextField tfEmail = makeField("Email");
 
         JLabel lblTK = new JLabel("Tài khoản đăng nhập (tùy chọn)");
-        lblTK.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lblTK.setFont(new Font("Roboto", Font.BOLD, 12));
         lblTK.setForeground(new Color(100, 116, 139));
         lblTK.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblTK.setBorder(new EmptyBorder(10, 0, 4, 0));
@@ -235,7 +235,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         JTextField tfUser = makeField("Username");
         JPasswordField tfPass = new JPasswordField();
         tfPass.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Mật khẩu");
-        tfPass.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfPass.setFont(new Font("Roboto", Font.PLAIN, 13));
         tfPass.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         tfPass.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -302,7 +302,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         content.setBorder(new EmptyBorder(24, 28, 24, 28));
 
         JLabel dlgTitle = new JLabel("Khách hàng #" + maKh);
-        dlgTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        dlgTitle.setFont(new Font("Roboto", Font.BOLD, 17));
         dlgTitle.setForeground(new Color(30, 41, 59));
         dlgTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -312,7 +312,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         JTextField tfEmail = makeField("Email"); tfEmail.setText(str(data[4])); tfEmail.setEditable(false);
 
         JLabel lblDiem = new JLabel("Điểm tích lũy: " + data[5]);
-        lblDiem.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lblDiem.setFont(new Font("Roboto", Font.PLAIN, 13));
         lblDiem.setForeground(new Color(71, 85, 105));
         lblDiem.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -320,13 +320,13 @@ public class CustomerPanel extends javax.swing.JPanel {
         boolean hasAccount = !"Chưa có TK".equals(trangThaiTk);
 
         JLabel lblTkSection = new JLabel("Thông tin tài khoản");
-        lblTkSection.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblTkSection.setFont(new Font("Roboto", Font.BOLD, 13));
         lblTkSection.setForeground(new Color(100, 116, 139));
         lblTkSection.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblTkSection.setBorder(new EmptyBorder(6, 0, 4, 0));
 
         JLabel lblTrangThai = new JLabel("Trạng thái: " + trangThaiTk);
-        lblTrangThai.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblTrangThai.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblTrangThai.setForeground("Hoạt động".equals(trangThaiTk) ? new Color(5, 150, 105) : new Color(220, 38, 38));
         lblTrangThai.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -336,7 +336,7 @@ public class CustomerPanel extends javax.swing.JPanel {
 
         JPasswordField tfNewPass = new JPasswordField();
         tfNewPass.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Mật khẩu mới (để trống nếu không đổi)");
-        tfNewPass.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfNewPass.setFont(new Font("Roboto", Font.PLAIN, 13));
         tfNewPass.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         tfNewPass.setAlignmentX(Component.LEFT_ALIGNMENT);
         tfNewPass.setEditable(false);
@@ -353,7 +353,7 @@ public class CustomerPanel extends javax.swing.JPanel {
         boolean isActive = "Hoạt động".equals(trangThaiTk);
         if (hasAccount) {
             btnToggle.setText(isActive ? "Khóa TK" : "Mở khóa TK");
-            btnToggle.setBackground(isActive ? new Color(220, 53, 69) : new Color(40, 167, 69));
+            btnToggle.setBackground(isActive ? new Color(220, 38, 38) : new Color(22, 163, 74));
         } else {
             btnToggle.setText("Chưa có TK");
             btnToggle.setBackground(new Color(148, 163, 184));
@@ -377,7 +377,7 @@ public class CustomerPanel extends javax.swing.JPanel {
                 tfNewPass.setEditable(true);
                 tfNewPass.setBackground(new Color(255, 255, 240));
                 btnEdit.setText("Hoàn tất");
-                btnEdit.setBackground(new Color(40, 167, 69));
+                btnEdit.setBackground(new Color(22, 163, 74));
             } else {
                 String hoTen = tfHoTen.getText().trim();
                 String sdt = tfSdt.getText().trim();
@@ -451,7 +451,7 @@ public class CustomerPanel extends javax.swing.JPanel {
     private JTextField makeField(String placeholder) {
         JTextField tf = new JTextField();
         tf.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeholder);
-        tf.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tf.setFont(new Font("Roboto", Font.PLAIN, 13));
         tf.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
         tf.setAlignmentX(Component.LEFT_ALIGNMENT);
         return tf;
@@ -474,7 +474,7 @@ public class CustomerPanel extends javax.swing.JPanel {
             } else {
                 lbl.setForeground(new Color(148, 163, 184));
             }
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 12));
             return lbl;
         }
     }

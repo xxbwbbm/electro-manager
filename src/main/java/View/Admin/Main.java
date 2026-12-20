@@ -53,6 +53,7 @@ public class Main extends javax.swing.JFrame {
     public Main() {
         initComponents();
         this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
+        setTitle(View.Common.AuthLayout.APP_NAME + " · Quản trị");
 
         // --- Cập nhật tên người đăng nhập ---
         String fullname = Controller.SignIn.AuthProcess.getFullNameFromToken();
@@ -290,7 +291,7 @@ public class Main extends javax.swing.JFrame {
      */
     public static void main(String args[]) {
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup();
+            Common.AppTheme.setup();
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(Main.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }

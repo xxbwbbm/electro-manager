@@ -49,20 +49,20 @@ public class KPICard extends JPanel {
 
         // Title
         lblTitle = new JLabel(title);
-        lblTitle.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        lblTitle.setFont(new Font("Roboto", Font.PLAIN, 11));
         lblTitle.setForeground(new Color(100, 116, 139));
         lblTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // Value
         lblValue = new JLabel("—");
-        lblValue.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        lblValue.setFont(new Font("Roboto", Font.BOLD, 26));
         lblValue.setForeground(accentColor);
         lblValue.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblValue.setBorder(new EmptyBorder(2, 0, 4, 0));
 
         // Trend badge
         lblTrend = new JLabel(" ");
-        lblTrend.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblTrend.setFont(new Font("Roboto", Font.BOLD, 11));
         lblTrend.setForeground(new Color(100, 116, 139));
         lblTrend.setAlignmentX(Component.LEFT_ALIGNMENT);
 

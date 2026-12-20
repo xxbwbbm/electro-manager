@@ -28,16 +28,16 @@ public class AttendancePanel extends JPanel {
     private static final Color BORDER_CLR  = new Color(226, 232, 240);
     private static final Color HDR_FG      = new Color(30, 41, 59);
     private static final Color SUB_FG      = new Color(71, 85, 105);
-    private static final Color TODAY_BORDER= new Color(59, 130, 246);
+    private static final Color TODAY_BORDER= new Color(99, 102, 241);
     private static final Color FULL_BG     = new Color(220, 252, 231);
     private static final Color FULL_FG     = new Color(22, 163, 74);
     private static final Color PART_BG     = new Color(254, 249, 195);
     private static final Color PART_FG     = new Color(217, 119, 6);
     private static final Color NONE_BG     = new Color(241, 245, 249);
     private static final Color NONE_FG     = new Color(148, 163, 184);
-    private static final Color BTN_GREEN   = new Color(40, 167, 69);
-    private static final Color BTN_BLUE    = new Color(0, 123, 255);
-    private static final Color BTN_RED     = new Color(220, 53, 69);
+    private static final Color BTN_GREEN   = new Color(22, 163, 74);
+    private static final Color BTN_BLUE    = new Color(79, 70, 229);
+    private static final Color BTN_RED     = new Color(220, 38, 38);
     private static final Color BTN_PURPLE  = new Color(147, 51, 234);
     private static final Color OFF_BG      = new Color(254, 226, 226);
     private static final Color OFF_FG      = new Color(220, 38, 38);
@@ -141,7 +141,7 @@ public class AttendancePanel extends JPanel {
         header.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
 
         JLabel title = new JLabel("Quản lý chấm công");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        title.setFont(new Font("Roboto", Font.BOLD, 20));
         title.setForeground(HDR_FG);
 
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -152,7 +152,7 @@ public class AttendancePanel extends JPanel {
                            "Tháng 7","Tháng 8","Tháng 9","Tháng 10","Tháng 11","Tháng 12"};
         cbMonth = new JComboBox<>(months);
         cbMonth.setSelectedIndex(currentYearMonth.getMonthValue() - 1);
-        cbMonth.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbMonth.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbMonth.setPreferredSize(new Dimension(100, 34));
 
         // Year combo (±5 years)
@@ -161,7 +161,7 @@ public class AttendancePanel extends JPanel {
         for (int i = 0; i < 11; i++) years[i] = String.valueOf(curYear - 5 + i);
         cbYear = new JComboBox<>(years);
         cbYear.setSelectedItem(String.valueOf(curYear));
-        cbYear.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbYear.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbYear.setPreferredSize(new Dimension(80, 34));
 
         JButton btnLoad = makeBtn("Xem lịch", BTN_BLUE);
@@ -202,7 +202,7 @@ public class AttendancePanel extends JPanel {
         String[] days = {"Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "CN"};
         for (String d : days) {
             JLabel lbl = new JLabel(d, SwingConstants.CENTER);
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 12));
             lbl.setForeground(d.equals("CN") ? BTN_RED : SUB_FG);
             lbl.setOpaque(true);
             lbl.setBackground(WHITE);
@@ -318,11 +318,11 @@ public class AttendancePanel extends JPanel {
         }
 
         JLabel lblDay = new JLabel(String.valueOf(dayNum));
-        lblDay.setFont(new Font("Segoe UI", isToday ? Font.BOLD : Font.PLAIN, 13));
+        lblDay.setFont(new Font("Roboto", isToday ? Font.BOLD : Font.PLAIN, 13));
         lblDay.setForeground(isToday ? TODAY_BORDER : HDR_FG);
 
         JLabel lblStats = new JLabel(statusTxt, SwingConstants.RIGHT);
-        lblStats.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        lblStats.setFont(new Font("Roboto", Font.BOLD, 11));
         lblStats.setForeground(fg);
 
         cell.add(lblDay, BorderLayout.NORTH);
@@ -367,7 +367,7 @@ public class AttendancePanel extends JPanel {
         });
 
         JLabel lblDetailDate = new JLabel("Chi tiết ngày");
-        lblDetailDate.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblDetailDate.setFont(new Font("Roboto", Font.BOLD, 18));
         lblDetailDate.setForeground(HDR_FG);
         lblDetailDate.setName("lblDetailDate");
 
@@ -375,7 +375,7 @@ public class AttendancePanel extends JPanel {
         topBar.add(lblDetailDate, BorderLayout.CENTER);
 
         tabbedPane = new JTabbedPane();
-        tabbedPane.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tabbedPane.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         tab1Panel = buildTab1();
         tab2Panel = buildTab2();
@@ -425,7 +425,7 @@ public class AttendancePanel extends JPanel {
         btnBack.addActionListener(e -> cardLayout.show(cardContainer, "calendar"));
 
         JLabel lblTitle = new JLabel("💵  Tính lương nhân viên theo tháng");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 18));
         lblTitle.setForeground(HDR_FG);
         lblTitle.setBorder(new EmptyBorder(0, 16, 0, 0));
 
@@ -480,7 +480,7 @@ public class AttendancePanel extends JPanel {
             ));
             
             JLabel lblStatus = new JLabel("💡 Cửa hàng đang hoạt động bình thường ngày này.");
-            lblStatus.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            lblStatus.setFont(new Font("Roboto", Font.PLAIN, 13));
             lblStatus.setForeground(SUB_FG);
             
             JButton btnOff = makeBtn("🚫 Báo nghỉ cửa hàng", BTN_RED);
@@ -488,7 +488,7 @@ public class AttendancePanel extends JPanel {
                 JTextArea txtReason = new JTextArea(4, 30);
                 txtReason.setLineWrap(true);
                 txtReason.setWrapStyleWord(true);
-                txtReason.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+                txtReason.setFont(new Font("Roboto", Font.PLAIN, 13));
                 
                 // DocumentFilter to strictly limit the text area to 100 characters
                 ((javax.swing.text.AbstractDocument) txtReason.getDocument()).setDocumentFilter(new javax.swing.text.DocumentFilter() {
@@ -514,7 +514,7 @@ public class AttendancePanel extends JPanel {
                 scroll.setBorder(new LineBorder(BORDER_CLR, 1, true));
 
                 JLabel lblCount = new JLabel("0/100 ký tự");
-                lblCount.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+                lblCount.setFont(new Font("Roboto", Font.PLAIN, 11));
                 lblCount.setForeground(SUB_FG);
                 lblCount.setHorizontalAlignment(SwingConstants.RIGHT);
 
@@ -531,7 +531,7 @@ public class AttendancePanel extends JPanel {
                 inputPanel.setOpaque(false);
                 
                 JLabel lblPrompt = new JLabel("Nhập lý do đóng cửa cửa hàng ngày này (tối đa 100 ký tự):");
-                lblPrompt.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                lblPrompt.setFont(new Font("Roboto", Font.BOLD, 12));
                 lblPrompt.setForeground(HDR_FG);
                 
                 inputPanel.add(lblPrompt, BorderLayout.NORTH);
@@ -573,7 +573,7 @@ public class AttendancePanel extends JPanel {
             ));
             
             JLabel lblStatus = new JLabel("CỬA HÀNG ĐANG NGHỈ ĐÓNG CỬA: " + offReason);
-            lblStatus.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            lblStatus.setFont(new Font("Roboto", Font.BOLD, 13));
             lblStatus.setForeground(OFF_FG);
             
             JButton btnOn = makeBtn("Mở cửa hoạt động lại", new Color(71, 85, 105));
@@ -634,12 +634,12 @@ public class AttendancePanel extends JPanel {
         leftFilter.setOpaque(false);
 
         cbFilterCa = new JComboBox<>();
-        cbFilterCa.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbFilterCa.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbFilterCa.setPreferredSize(new Dimension(160, 32));
         cbFilterCa.addActionListener(e -> filterScheduleBySelectedCa());
 
         lblGioLamViec = new JLabel("Giờ làm việc: —");
-        lblGioLamViec.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblGioLamViec.setFont(new Font("Roboto", Font.BOLD, 13));
         lblGioLamViec.setForeground(SUB_FG);
 
         leftFilter.add(new JLabel("Lọc theo Ca:"));
@@ -780,7 +780,7 @@ public class AttendancePanel extends JPanel {
             new LineBorder(BORDER_CLR, 1, true), new EmptyBorder(12, 16, 12, 16)));
 
         JLabel lblTitle = new JLabel("Thêm nhân viên vào lịch ngày này");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 13));
         lblTitle.setForeground(HDR_FG);
         lblTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -789,11 +789,11 @@ public class AttendancePanel extends JPanel {
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         cbAddNV = new JComboBox<>();
-        cbAddNV.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbAddNV.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbAddNV.setPreferredSize(new Dimension(200, 32));
 
         cbAddCa = new JComboBox<>();
-        cbAddCa.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbAddCa.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbAddCa.setPreferredSize(new Dimension(150, 32));
 
         JButton btnAdd1 = makeBtn("+ Thêm vào lịch", BTN_GREEN);
@@ -928,13 +928,13 @@ public class AttendancePanel extends JPanel {
         row1.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         cbNV2 = new JComboBox<>();
-        cbNV2.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbNV2.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbNV2.setPreferredSize(new Dimension(220, 32));
 
         JButton btnFind = makeBtn("🔍 Tìm", BTN_BLUE);
 
         lblNVInfo = new JLabel("—  Chưa tìm kiếm");
-        lblNVInfo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblNVInfo.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblNVInfo.setForeground(SUB_FG);
 
         btnFind.addActionListener(e -> findNVForTab2());
@@ -951,19 +951,19 @@ public class AttendancePanel extends JPanel {
 
         tfGioVao = new JTextField(7);
         tfGioVao.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "HH:mm");
-        tfGioVao.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfGioVao.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         tfGioRa = new JTextField(7);
         tfGioRa.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "HH:mm");
-        tfGioRa.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfGioRa.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         cbTrangThaiCC = new JComboBox<>(new String[]{"Đã duyệt", "Chưa duyệt", "Vắng mặt", "Đi muộn"});
-        cbTrangThaiCC.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbTrangThaiCC.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbTrangThaiCC.setPreferredSize(new Dimension(130, 32));
 
         tfGhiChu2 = new JTextField(15);
         tfGhiChu2.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Ghi chú...");
-        tfGhiChu2.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfGhiChu2.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         row2.add(new JLabel("Giờ vào:"));
         row2.add(tfGioVao);
@@ -988,7 +988,7 @@ public class AttendancePanel extends JPanel {
         form.add(row3);
 
         JLabel lblHist = new JLabel("Lịch sử chấm công trong ngày");
-        lblHist.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblHist.setFont(new Font("Roboto", Font.BOLD, 13));
         lblHist.setForeground(HDR_FG);
 
         String[] cols2 = {"Mã LLV", "Họ tên", "Ca", "Giờ vào", "Giờ ra", "Trạng thái", "Ghi chú"};
@@ -1179,7 +1179,7 @@ public class AttendancePanel extends JPanel {
             new LineBorder(BORDER_CLR, 1, true), new EmptyBorder(14, 18, 14, 18)));
 
         JLabel lblAddCaTitle = new JLabel("Thêm ca mới  (Mã ca tự động sinh)");
-        lblAddCaTitle.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblAddCaTitle.setFont(new Font("Roboto", Font.BOLD, 13));
         lblAddCaTitle.setForeground(HDR_FG);
         lblAddCaTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -1189,15 +1189,15 @@ public class AttendancePanel extends JPanel {
 
         tfTenCa = new JTextField(14);
         tfTenCa.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "VD: Ca Sáng");
-        tfTenCa.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfTenCa.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         tfGioBD = new JTextField(6);
         tfGioBD.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "HH:mm");
-        tfGioBD.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfGioBD.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         tfGioKT = new JTextField(6);
         tfGioKT.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "HH:mm");
-        tfGioKT.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tfGioKT.setFont(new Font("Roboto", Font.PLAIN, 13));
 
         JButton btnAddCa = makeBtn("+ Thêm ca", BTN_GREEN);
         btnAddCa.addActionListener(e -> {
@@ -1282,12 +1282,12 @@ public class AttendancePanel extends JPanel {
         String[] months = {"Tháng 1","Tháng 2","Tháng 3","Tháng 4","Tháng 5","Tháng 6",
                            "Tháng 7","Tháng 8","Tháng 9","Tháng 10","Tháng 11","Tháng 12"};
         cbThangSalary = new JComboBox<>(months);
-        cbThangSalary.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbThangSalary.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbThangSalary.setPreferredSize(new Dimension(110, 32));
 
         String[] years = {"2024", "2025", "2026", "2027", "2028"};
         cbNamSalary = new JComboBox<>(years);
-        cbNamSalary.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        cbNamSalary.setFont(new Font("Roboto", Font.PLAIN, 13));
         cbNamSalary.setPreferredSize(new Dimension(80, 32));
         cbNamSalary.setSelectedItem("2026");
 
@@ -1335,7 +1335,7 @@ public class AttendancePanel extends JPanel {
             public Component getTableCellRendererComponent(JTable t, Object val, boolean sel, boolean foc, int r, int c) {
                 super.getTableCellRendererComponent(t, val, sel, foc, r, c);
                 setHorizontalAlignment(RIGHT);
-                setFont(new Font("Segoe UI", Font.BOLD, 13));
+                setFont(new Font("Roboto", Font.BOLD, 13));
                 if (!sel) {
                     setForeground(new Color(29, 78, 216)); // PRIMARY_DARK
                 }
@@ -1442,7 +1442,7 @@ public class AttendancePanel extends JPanel {
 
         // Header
         JLabel lblHeader = new JLabel("Chi tiết ngày công: " + hoTen + " (Tháng " + thang + "/" + nam + ")");
-        lblHeader.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lblHeader.setFont(new Font("Roboto", Font.BOLD, 16));
         lblHeader.setForeground(HDR_FG);
         contentPanel.add(lblHeader, BorderLayout.NORTH);
 
@@ -1474,7 +1474,7 @@ public class AttendancePanel extends JPanel {
             public Component getTableCellRendererComponent(JTable t, Object val, boolean sel, boolean foc, int r, int c) {
                 super.getTableCellRendererComponent(t, val, sel, foc, r, c);
                 setHorizontalAlignment(CENTER);
-                setFont(new Font("Segoe UI", Font.BOLD, 12));
+                setFont(new Font("Roboto", Font.BOLD, 12));
                 if (!sel && val != null) {
                     String status = val.toString();
                     if ("Đúng giờ".equals(status) || "Đã duyệt".equals(status)) {
@@ -1560,11 +1560,11 @@ public class AttendancePanel extends JPanel {
         ));
 
         JLabel lblTitle = new JLabel(title, SwingConstants.LEFT);
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 10));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 10));
         lblTitle.setForeground(SUB_FG);
 
         JLabel lblValue = new JLabel(value, SwingConstants.LEFT);
-        lblValue.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblValue.setFont(new Font("Roboto", Font.BOLD, 22));
         lblValue.setForeground(fgColor);
 
         card.add(lblTitle, BorderLayout.NORTH);
@@ -1582,14 +1582,14 @@ public class AttendancePanel extends JPanel {
     // ════════════════════════════════════════════════════════════════
 
     private void styleTable(JTable t) {
-        t.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        t.setFont(new Font("Roboto", Font.PLAIN, 13));
         t.setRowHeight(36);
         t.setShowVerticalLines(false);
         t.setGridColor(new Color(241, 245, 249));
         t.setSelectionBackground(new Color(239, 246, 255));
         t.setSelectionForeground(HDR_FG);
         JTableHeader h = t.getTableHeader();
-        h.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        h.setFont(new Font("Roboto", Font.BOLD, 12));
         h.setBackground(new Color(248, 250, 252));
         h.setForeground(SUB_FG);
         h.setBorder(new MatteBorder(0, 0, 1, 0, BORDER_CLR));

@@ -50,7 +50,7 @@ public class UserOptionPanel extends javax.swing.JPanel {
                 
                 if (index == hoveredIndex) {
                     if ("Đăng xuất".equals(value)) {
-                        setBackground(new java.awt.Color(220, 53, 69)); // Red
+                        setBackground(new java.awt.Color(220, 38, 38)); // Red
                         setForeground(java.awt.Color.WHITE);
                     } else if (value != null && !value.toString().trim().isEmpty()) {
                         setBackground(new java.awt.Color(0, 120, 215)); // Blue

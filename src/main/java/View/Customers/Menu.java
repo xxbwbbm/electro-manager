@@ -41,7 +41,7 @@ public class Menu extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         listMenu1 = new View.Customers.ListMenu();
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Roboto", 1, 22)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Default/Icon/logo.png"))); // NOI18N
@@ -80,10 +80,9 @@ public class Menu extends javax.swing.JPanel {
     protected void paintChildren(Graphics grphcs) {
         Graphics2D g2 = (Graphics2D) grphcs;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        GradientPaint g = new GradientPaint(0, 0, Color.decode("#654ea3"), 0, getHeight(), Color.decode("#eaafc8"));
+        GradientPaint g = new GradientPaint(0, 0, Common.AppTheme.BOARD, 0, getHeight(), Common.AppTheme.BOARD_DEEP);
         g2.setPaint(g);
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
-        g2.fillRect(getWidth() - 20, 0, getWidth(), getHeight());
+        g2.fillRect(0, 0, getWidth(), getHeight());
         super.paintChildren(grphcs);
     }
 

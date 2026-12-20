@@ -78,10 +78,10 @@ public class ProductManagementController extends JPanel {
         for (int i = 0; i < breadcrumbs.size(); i++) {
             BreadcrumbItem item = breadcrumbs.get(i);
             JLabel lbl = new JLabel(item.label);
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 16));
             
             if (i < breadcrumbs.size() - 1) {
-                lbl.setForeground(new Color(59, 130, 246)); // Blue for clickable links
+                lbl.setForeground(new Color(99, 102, 241)); // Blue for clickable links
                 lbl.setCursor(new Cursor(Cursor.HAND_CURSOR));
                 
                 int index = i;
@@ -95,7 +95,7 @@ public class ProductManagementController extends JPanel {
                 breadcrumbPanel.add(lbl);
                 
                 JLabel separator = new JLabel(" > ");
-                separator.setFont(new Font("Segoe UI", Font.BOLD, 16));
+                separator.setFont(new Font("Roboto", Font.BOLD, 16));
                 separator.setForeground(new Color(148, 163, 184));
                 breadcrumbPanel.add(separator);
             } else {

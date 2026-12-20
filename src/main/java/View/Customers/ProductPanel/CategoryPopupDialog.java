@@ -75,37 +75,37 @@ public class CategoryPopupDialog extends JDialog {
         rightPanel.setBackground(BG_PRIMARY);
 
         JLabel lblBudgetTitle = new JLabel("Mức giá (Budget)");
-        lblBudgetTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lblBudgetTitle.setFont(new Font("Roboto", Font.BOLD, 16));
         lblBudgetTitle.setForeground(TEXT_PRIMARY);
         lblBudgetTitle.setBounds(40, 20, 200, 30);
         rightPanel.add(lblBudgetTitle);
 
         JLabel lblSub = new JLabel("Nhập khoảng giá (Từ - Đến) để tìm sản phẩm phù hợp:");
-        lblSub.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        lblSub.setFont(new Font("Roboto", Font.PLAIN, 14));
         lblSub.setForeground(new Color(100, 100, 100));
         lblSub.setBounds(40, 60, 400, 25);
         rightPanel.add(lblSub);
 
         JTextField txtMinPrice = new JTextField();
         txtMinPrice.putClientProperty("JTextField.placeholderText", "Giá thấp nhất...");
-        txtMinPrice.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtMinPrice.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtMinPrice.setBounds(40, 95, 180, 40);
         rightPanel.add(txtMinPrice);
 
         JLabel lblDash = new JLabel("-");
-        lblDash.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblDash.setFont(new Font("Roboto", Font.BOLD, 18));
         lblDash.setBounds(230, 95, 20, 40);
         rightPanel.add(lblDash);
 
         JTextField txtMaxPrice = new JTextField();
         txtMaxPrice.putClientProperty("JTextField.placeholderText", "Giá cao nhất...");
-        txtMaxPrice.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtMaxPrice.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtMaxPrice.setBounds(250, 95, 180, 40);
         rightPanel.add(txtMaxPrice);
 
         // Nút Close "X" làm rõ ràng hơn
         JLabel lblClose = new JLabel("X", SwingConstants.CENTER);
-        lblClose.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lblClose.setFont(new Font("Roboto", Font.BOLD, 16));
         lblClose.setForeground(new Color(100, 100, 100));
         lblClose.setOpaque(true);
         lblClose.setBackground(new Color(240, 240, 240));
@@ -132,9 +132,9 @@ public class CategoryPopupDialog extends JDialog {
 
         JButton btnSearchBudget = new JButton("TÌM SẢN PHẨM");
         btnSearchBudget.putClientProperty("JButton.buttonType", "roundRect");
-        btnSearchBudget.setBackground(new Color(0, 123, 255));
+        btnSearchBudget.setBackground(new Color(79, 70, 229));
         btnSearchBudget.setForeground(Color.WHITE);
-        btnSearchBudget.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        btnSearchBudget.setFont(new Font("Roboto", Font.BOLD, 14));
         btnSearchBudget.setFocusPainted(false);
         btnSearchBudget.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnSearchBudget.setBounds(580, 280, 150, 40);
@@ -201,7 +201,7 @@ public class CategoryPopupDialog extends JDialog {
 
     private JCheckBox createCategoryCheckbox(String text) {
         JCheckBox chk = new JCheckBox(text);
-        chk.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        chk.setFont(new Font("Roboto", Font.PLAIN, 15));
         chk.setForeground(TEXT_PRIMARY);
         chk.setBackground(BG_PRIMARY);
         chk.setFocusPainted(false);

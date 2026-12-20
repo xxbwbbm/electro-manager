@@ -54,11 +54,11 @@ public class ProductPanel extends javax.swing.JPanel {
         HeadingPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER_LIGHT));
 
         // Tab name - bold modern typography (keep size 20 to fit 27px GroupLayout constraint)
-        tabName.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        tabName.setFont(new Font("Roboto", Font.BOLD, 20));
         tabName.setForeground(TEXT_PRIMARY);
 
         // Category - interactive style
-        Category.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        Category.setFont(new Font("Roboto", Font.PLAIN, 16));
         Category.setForeground(TEXT_SECONDARY);
         Category.setCursor(new Cursor(Cursor.HAND_CURSOR));
         Category.setOpaque(true);
@@ -92,7 +92,7 @@ public class ProductPanel extends javax.swing.JPanel {
         });
 
         // Delivery - interactive style with icon
-        Delivery.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        Delivery.setFont(new Font("Roboto", Font.PLAIN, 16));
         Delivery.setForeground(TEXT_SECONDARY);
         Delivery.setCursor(new Cursor(Cursor.HAND_CURSOR));
         Delivery.setOpaque(true);
@@ -131,7 +131,7 @@ public class ProductPanel extends javax.swing.JPanel {
         searchField.putClientProperty("JTextField.placeholderText", "Tìm kiếm sản phẩm...");
         searchField.putClientProperty("JTextField.showClearButton", true);
         searchField.putClientProperty("JComponent.roundRect", true);
-        searchField.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        searchField.setFont(new Font("Roboto", Font.PLAIN, 14));
         searchField.setBackground(SEARCH_BG);
         searchField.setForeground(TEXT_PRIMARY);
         searchField.setCaretColor(ACCENT_PRIMARY);
@@ -174,7 +174,7 @@ public class ProductPanel extends javax.swing.JPanel {
                         if (!suggestions.isEmpty()) {
                             for (String sugg : suggestions) {
                                 javax.swing.JMenuItem item = new javax.swing.JMenuItem(sugg);
-                                item.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                                item.setFont(new Font("Roboto", Font.PLAIN, 14));
                                 item.addActionListener(ev -> {
                                     searchField.setText(sugg);
                                     suggestionPopup.setVisible(false);
@@ -203,7 +203,7 @@ public class ProductPanel extends javax.swing.JPanel {
 
         // Search button - modern style
         SearchButton.putClientProperty("JButton.buttonType", "roundRect");
-        SearchButton.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        SearchButton.setFont(new Font("Roboto", Font.BOLD, 13));
         SearchButton.setBackground(ACCENT_PRIMARY);
         SearchButton.setForeground(Color.WHITE);
         SearchButton.setFocusPainted(false);
@@ -319,7 +319,7 @@ public class ProductPanel extends javax.swing.JPanel {
                     super.paintComponent(g);
                 }
             };
-            sectionTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
+            sectionTitle.setFont(new Font("Roboto", Font.BOLD, 16));
             sectionTitle.setForeground(ACCENT_PRIMARY);
             sectionTitle.setPreferredSize(new java.awt.Dimension(200, 44));
             sectionTitle.setBorder(new EmptyBorder(8, 4, 8, 4));
@@ -388,15 +388,15 @@ public class ProductPanel extends javax.swing.JPanel {
 
         HeadingPanel.setBackground(new java.awt.Color(248, 249, 252));
 
-        Category.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        Category.setFont(new java.awt.Font("Roboto", 0, 16)); // NOI18N
         Category.setText("Danh mục");
 
         Delivery.setBackground(new java.awt.Color(255, 255, 255));
-        Delivery.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Delivery.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         Delivery.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Default/Icon/stock.png"))); // NOI18N
         Delivery.setText("Giỏ hàng");
 
-        tabName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tabName.setFont(new java.awt.Font("Roboto", 0, 18)); // NOI18N
         tabName.setText("Sản phẩm");
 
         javax.swing.GroupLayout HeadingPanelLayout = new javax.swing.GroupLayout(HeadingPanel);

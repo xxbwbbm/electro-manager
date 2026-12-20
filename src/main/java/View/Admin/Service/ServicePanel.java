@@ -23,7 +23,7 @@ class ServiceStatusRenderer extends DefaultTableCellRenderer {
         String status = value != null ? value.toString() : "Ngừng hoạt động";
         JLabel label = new JLabel(status);
         label.setHorizontalAlignment(SwingConstants.CENTER);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        label.setFont(new Font("Roboto", Font.BOLD, 13));
         label.setOpaque(false);
 
         if ("Hoạt động".equalsIgnoreCase(status)) {
@@ -103,11 +103,11 @@ public class ServicePanel extends javax.swing.JPanel {
         leftHeader.setOpaque(false);
 
         lblTitle = new JLabel("Quản lý dịch vụ");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(15, 23, 42));
 
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
 
         leftHeader.add(lblTitle);
@@ -154,7 +154,7 @@ public class ServicePanel extends javax.swing.JPanel {
 
         txtSearch = new JTextField("Tìm kiếm dịch vụ...");
         txtSearch.setBorder(null);
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 15));
         txtSearch.setForeground(Color.GRAY);
         txtSearch.setSelectionColor(new Color(210, 160, 205));
         txtSearch.setSelectedTextColor(Color.WHITE);
@@ -189,13 +189,13 @@ public class ServicePanel extends javax.swing.JPanel {
 
         dataTable = new JTable(tableModel);
         dataTable.setRowHeight(60);
-        dataTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        dataTable.setFont(new Font("Roboto", Font.PLAIN, 14));
         dataTable.setBackground(Color.WHITE);
         dataTable.setShowVerticalLines(false);
         dataTable.setShowHorizontalLines(true);
         dataTable.setGridColor(new Color(241, 245, 249));
-        dataTable.setSelectionBackground(new Color(245, 235, 250));
-        dataTable.setSelectionForeground(new Color(142, 68, 173));
+        dataTable.setSelectionBackground(new Color(238, 242, 255));
+        dataTable.setSelectionForeground(new Color(79, 70, 229));
 
         setupTableColumns();
 
@@ -272,7 +272,7 @@ public class ServicePanel extends javax.swing.JPanel {
         // General styling for the header
         dataTable.getTableHeader().setPreferredSize(new Dimension(0, 45));
         dataTable.getTableHeader().setBackground(Color.WHITE);
-        dataTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        dataTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 13));
         dataTable.getTableHeader().setForeground(new Color(100, 116, 139));
         dataTable.getTableHeader().setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(226, 232, 240)));
     }
@@ -508,8 +508,8 @@ public class ServicePanel extends javax.swing.JPanel {
             gbc.insets = new Insets(8, 0, 8, 0);
             gbc.weightx = 1.0;
 
-            Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-            Font fieldFont = new Font("Segoe UI", Font.PLAIN, 14);
+            Font labelFont = new Font("Roboto", Font.BOLD, 13);
+            Font fieldFont = new Font("Roboto", Font.PLAIN, 14);
 
             gbc.gridy = 0;
             JLabel lblTen = new JLabel("Tên dịch vụ"); lblTen.setFont(labelFont); content.add(lblTen, gbc);

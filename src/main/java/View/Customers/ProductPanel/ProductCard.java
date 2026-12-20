@@ -42,15 +42,15 @@ public class ProductCard extends javax.swing.JPanel {
         ));
 
         // Format tên sản phẩm
-        jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        jLabel1.setFont(new java.awt.Font("Roboto", java.awt.Font.BOLD, 14));
         jLabel1.setForeground(new java.awt.Color(40, 40, 40));
         
         // Format giá bán
-        productCost.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
-        productCost.setForeground(new java.awt.Color(220, 53, 69)); // Đỏ nổi bật
+        productCost.setFont(new java.awt.Font("Roboto", java.awt.Font.BOLD, 16));
+        productCost.setForeground(new java.awt.Color(220, 38, 38)); // Đỏ nổi bật
         
         // Format lượt bán
-        soldCounted.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        soldCounted.setFont(new java.awt.Font("Roboto", java.awt.Font.PLAIN, 12));
         soldCounted.setForeground(new java.awt.Color(120, 120, 120)); // Xám nhạt
         
         // Căn giữa hình ảnh

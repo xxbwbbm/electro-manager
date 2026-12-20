@@ -12,7 +12,7 @@ public class PromotionPanel extends JPanel {
     public PromotionPanel() {
         setLayout(new BorderLayout());
         JLabel label = new JLabel("Chức năng Khuyến Mãi (Đang phát triển)", JLabel.CENTER);
-        label.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        label.setFont(new Font("Roboto", Font.BOLD, 16));
         add(label, BorderLayout.CENTER);
     }
 }

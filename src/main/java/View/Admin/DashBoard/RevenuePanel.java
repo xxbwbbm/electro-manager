@@ -90,7 +90,7 @@ public class RevenuePanel extends JPanel {
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel lbl = new JLabel("Thống kê theo:");
-        lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lbl.setFont(new Font("Roboto", Font.BOLD, 13));
         lbl.setForeground(new Color(51, 65, 85));
 
         rbNam   = makeRb("Năm");
@@ -106,10 +106,10 @@ public class RevenuePanel extends JPanel {
         ItemListener rbListener = ev -> {
             for (JRadioButton rb : new JRadioButton[]{rbNam, rbThang, rbNgay}) {
                 if (rb.isSelected()) {
-                    rb.setFont(new Font("Segoe UI", Font.BOLD, 13));
-                    rb.setForeground(new Color(37, 99, 235));
+                    rb.setFont(new Font("Roboto", Font.BOLD, 13));
+                    rb.setForeground(new Color(79, 70, 229));
                 } else {
-                    rb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+                    rb.setFont(new Font("Roboto", Font.PLAIN, 13));
                     rb.setForeground(new Color(51, 65, 85));
                 }
             }
@@ -546,14 +546,14 @@ public class RevenuePanel extends JPanel {
 
     private JLabel makePlaceholder(String msg) {
         JLabel lbl = new JLabel(msg, SwingConstants.CENTER);
-        lbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lbl.setFont(new Font("Roboto", Font.PLAIN, 13));
         lbl.setForeground(new Color(148, 163, 184));
         return lbl;
     }
 
     private JLabel sectionTitle(String text) {
         JLabel lbl = new JLabel(text);
-        lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lbl.setFont(new Font("Roboto", Font.BOLD, 13));
         lbl.setForeground(new Color(30, 41, 59));
         lbl.setBorder(new EmptyBorder(0, 0, 6, 0));
         return lbl;
@@ -561,7 +561,7 @@ public class RevenuePanel extends JPanel {
 
     private JRadioButton makeRb(String text) {
         JRadioButton rb = new JRadioButton(text);
-        rb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        rb.setFont(new Font("Roboto", Font.PLAIN, 13));
         rb.setForeground(new Color(51, 65, 85));
         rb.setOpaque(false);
         rb.setFocusPainted(false);
@@ -571,7 +571,7 @@ public class RevenuePanel extends JPanel {
 
     private JLabel makePickerLabel(String text) {
         JLabel l = new JLabel(text);
-        l.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        l.setFont(new Font("Roboto", Font.PLAIN, 12));
         l.setForeground(new Color(71, 85, 105));
         return l;
     }

@@ -17,6 +17,7 @@ public class SignInView extends javax.swing.JFrame {
      */
     public SignInView() {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, "Đăng nhập", "Chào mừng bạn quay lại. Đăng nhập để mua sắm hoặc quản lý cửa hàng.");
         setLocationRelativeTo(null);
         signInButton.putClientProperty("JButton.buttonType", "roundRect");
         usernameField.putClientProperty("JTextField.placeholderText", "Số điện thoại hoặc Email");
@@ -51,10 +52,10 @@ public class SignInView extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(204, 153, 255));
+        setBackground(new java.awt.Color(238, 242, 255));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        jPanel1.setBackground(new java.awt.Color(204, 153, 255));
+        jPanel1.setBackground(new java.awt.Color(238, 242, 255));
 
         jPanel2.setRequestFocusEnabled(false);
         jPanel2.setVerifyInputWhenFocusTarget(false);
@@ -67,34 +68,34 @@ public class SignInView extends javax.swing.JFrame {
         signInButton.setText("Đăng Nhập");
         signInButton.addActionListener(this::signInButtonActionPerformed);
 
-        forgottedPasswordLink.setForeground(new java.awt.Color(204, 0, 255));
+        forgottedPasswordLink.setForeground(new java.awt.Color(79, 70, 229));
         forgottedPasswordLink.setText("Quên mật khẩu?");
         forgottedPasswordLink.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 forgottedPasswordLinkMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                forgottedPasswordLink.setForeground(java.awt.Color.BLUE);
+                forgottedPasswordLink.setForeground(new java.awt.Color(67, 56, 202));
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                forgottedPasswordLink.setForeground(new java.awt.Color(204, 0, 255));
+                forgottedPasswordLink.setForeground(new java.awt.Color(79, 70, 229));
             }
         });
 
         jLabel3.setText("Bạn chưa có tài khoản?");
 
-        signUpLink.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        signUpLink.setForeground(new java.awt.Color(204, 51, 255));
+        signUpLink.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        signUpLink.setForeground(new java.awt.Color(79, 70, 229));
         signUpLink.setText("Đăng ký");
         signUpLink.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 signUpLinkMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                signUpLink.setForeground(java.awt.Color.BLUE);
+                signUpLink.setForeground(new java.awt.Color(67, 56, 202));
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                signUpLink.setForeground(new java.awt.Color(204, 51, 255));
+                signUpLink.setForeground(new java.awt.Color(79, 70, 229));
             }
         });
 
@@ -273,7 +274,7 @@ public class SignInView extends javax.swing.JFrame {
     public static void main(String args[]) {        
         // 1. Kích hoạt FlatLaf TẠI ĐÂY (Trước khi tạo Form)
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup(); 
+            Common.AppTheme.setup(); 
         } catch (Exception ex) {
             System.err.println("Không thể khởi tạo FlatLaf");
         }

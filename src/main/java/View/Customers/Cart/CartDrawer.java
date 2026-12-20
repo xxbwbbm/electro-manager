@@ -29,13 +29,13 @@ public class CartDrawer extends JPanel {
         header.setBackground(Color.WHITE);
         header.setBorder(new EmptyBorder(15, 15, 15, 15));
         JLabel title = new JLabel("Giỏ hàng của bạn");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        title.setFont(new Font("Roboto", Font.BOLD, 18));
         
         JButton closeBtn = new JButton("X");
         closeBtn.setFocusPainted(false);
         closeBtn.setContentAreaFilled(false);
         closeBtn.setBorderPainted(false);
-        closeBtn.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        closeBtn.setFont(new Font("Roboto", Font.BOLD, 16));
         closeBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         closeBtn.addActionListener(e -> hideDrawer());
         
@@ -58,8 +58,8 @@ public class CartDrawer extends JPanel {
         footer.setBorder(new EmptyBorder(15, 15, 15, 15));
         
         JButton processBtn = new JButton("Xử lý giỏ hàng");
-        processBtn.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        processBtn.setBackground(new Color(40, 167, 69));
+        processBtn.setFont(new Font("Roboto", Font.BOLD, 14));
+        processBtn.setBackground(new Color(22, 163, 74));
         processBtn.setForeground(Color.WHITE);
         processBtn.setFocusPainted(false);
         processBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -136,7 +136,7 @@ public class CartDrawer extends JPanel {
         
         if (items.isEmpty()) {
             JLabel emptyLabel = new JLabel("Giỏ hàng trống");
-            emptyLabel.setFont(new Font("Segoe UI", Font.ITALIC, 14));
+            emptyLabel.setFont(new Font("Roboto", Font.ITALIC, 14));
             emptyLabel.setForeground(Color.GRAY);
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             contentPanel.add(Box.createRigidArea(new Dimension(0, 50)));
@@ -156,25 +156,25 @@ public class CartDrawer extends JPanel {
                 info.setBackground(Color.WHITE);
                 
                 JLabel nameLabel = new JLabel("<html><body style='width: 200px'>" + item.getProduct().getTenSp() + "</body></html>");
-                nameLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
+                nameLabel.setFont(new Font("Roboto", Font.BOLD, 14));
                 info.add(nameLabel);
                 
                 if (item.getVariant() != null) {
                     JLabel varLabel = new JLabel(item.getVariant().getTenBienThe());
-                    varLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+                    varLabel.setFont(new Font("Roboto", Font.PLAIN, 12));
                     varLabel.setForeground(Color.GRAY);
                     info.add(varLabel);
                 }
                 
                 JLabel priceLabel = new JLabel(formatter.format(item.getTotalPrice()) + "₫ (SL: " + item.getQuantity() + ")");
-                priceLabel.setFont(new Font("Segoe UI", Font.BOLD, 14));
-                priceLabel.setForeground(new Color(220, 53, 69));
+                priceLabel.setFont(new Font("Roboto", Font.BOLD, 14));
+                priceLabel.setForeground(new Color(220, 38, 38));
                 info.add(priceLabel);
                 
                 // Remove button
                 JButton removeBtn = new JButton("Xóa");
-                removeBtn.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-                removeBtn.setBackground(new Color(220, 53, 69));
+                removeBtn.setFont(new Font("Roboto", Font.PLAIN, 12));
+                removeBtn.setBackground(new Color(220, 38, 38));
                 removeBtn.setForeground(Color.WHITE);
                 removeBtn.setFocusPainted(false);
                 removeBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));

@@ -41,8 +41,8 @@ public class WarehousePanel extends javax.swing.JPanel {
 
     private static final DecimalFormat DF = new DecimalFormat("#,###");
     private static final SimpleDateFormat SDF = new SimpleDateFormat("dd/MM/yyyy HH:mm");
-    private static final Color PURPLE = new Color(142, 68, 173);
-    private static final Color PURPLE_LIGHT = new Color(175, 122, 197);
+    private static final Color PURPLE = new Color(79, 70, 229);
+    private static final Color PURPLE_LIGHT = new Color(129, 140, 248);
     private static final Color BG = new Color(248, 250, 252);
 
     public WarehousePanel() {
@@ -88,12 +88,12 @@ public class WarehousePanel extends javax.swing.JPanel {
         leftHeader.setOpaque(false);
         
         JLabel lblTitle = new JLabel("Tồn kho chi nhánh");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(30, 41, 59));
         leftHeader.add(lblTitle);
 
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
         leftHeader.add(lblLastUpdate);
         
@@ -109,7 +109,7 @@ public class WarehousePanel extends javax.swing.JPanel {
         searchPanel.setPreferredSize(new Dimension(200, 36));
 
         txtSearchBranch = new JTextField("Tìm chi nhánh...");
-        txtSearchBranch.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        txtSearchBranch.setFont(new Font("Roboto", Font.PLAIN, 13));
         txtSearchBranch.setForeground(Color.GRAY);
         txtSearchBranch.addFocusListener(new FocusAdapter() {
             @Override public void focusGained(FocusEvent e) {
@@ -167,7 +167,7 @@ public class WarehousePanel extends javax.swing.JPanel {
         // Right-align stock
         DefaultTableCellRenderer rightBold = new DefaultTableCellRenderer();
         rightBold.setHorizontalAlignment(SwingConstants.CENTER);
-        rightBold.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        rightBold.setFont(new Font("Roboto", Font.BOLD, 14));
         branchTable.getColumnModel().getColumn(5).setCellRenderer(rightBold);
         // Center MA_CN
         DefaultTableCellRenderer centerR = new DefaultTableCellRenderer();
@@ -275,7 +275,7 @@ public class WarehousePanel extends javax.swing.JPanel {
             @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
                 JLabel lbl = (JLabel) super.getTableCellRendererComponent(t, v, s, f, r, c);
                 lbl.setHorizontalAlignment(SwingConstants.CENTER);
-                lbl.setFont(new Font("Segoe UI", Font.BOLD, 14));
+                lbl.setFont(new Font("Roboto", Font.BOLD, 14));
                 long qty = 0;
                 try { qty = Long.parseLong(v.toString()); } catch (Exception ignored) {}
                 if (!s) {
@@ -368,7 +368,7 @@ public class WarehousePanel extends javax.swing.JPanel {
 
         // Stats bar
         lblStats = new JLabel(" ");
-        lblStats.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lblStats.setFont(new Font("Roboto", Font.PLAIN, 13));
         lblStats.setBorder(new EmptyBorder(0, 25, 8, 25));
         lblStats.setOpaque(true);
         lblStats.setBackground(BG);
@@ -396,7 +396,7 @@ public class WarehousePanel extends javax.swing.JPanel {
             @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
                 JLabel lbl = (JLabel) super.getTableCellRendererComponent(t, v, s, f, r, c);
                 lbl.setHorizontalAlignment(SwingConstants.CENTER);
-                lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                lbl.setFont(new Font("Roboto", Font.BOLD, 12));
                 lbl.setOpaque(true);
                 String status = v != null ? v.toString() : "";
                 if (!s) {
@@ -509,7 +509,7 @@ public class WarehousePanel extends javax.swing.JPanel {
         }
 
         JLabel lblTitle = new JLabel(title);
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(30, 41, 59));
         leftPanel.add(lblTitle);
 
@@ -523,7 +523,7 @@ public class WarehousePanel extends javax.swing.JPanel {
         searchPanel.setPreferredSize(new Dimension(300, 35));
 
         JTextField txt = new JTextField(placeholder);
-        txt.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        txt.setFont(new Font("Roboto", Font.PLAIN, 13));
         txt.setForeground(Color.GRAY);
         txt.addFocusListener(new FocusAdapter() {
             @Override public void focusGained(FocusEvent e) {
@@ -555,15 +555,15 @@ public class WarehousePanel extends javax.swing.JPanel {
     private JTable buildStyledTable(DefaultTableModel model) {
         JTable table = new JTable(model);
         table.setRowHeight(42);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        table.setFont(new Font("Roboto", Font.PLAIN, 14));
         table.setShowHorizontalLines(true);
         table.setShowVerticalLines(false);
         table.setGridColor(new Color(240, 240, 240));
-        table.setSelectionBackground(new Color(245, 235, 250));
+        table.setSelectionBackground(new Color(238, 242, 255));
         table.setSelectionForeground(PURPLE);
         table.setIntercellSpacing(new Dimension(0, 1));
 
-        table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 13));
+        table.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 13));
         table.getTableHeader().setBackground(new Color(248, 248, 252));
         table.getTableHeader().setForeground(new Color(100, 100, 130));
         table.getTableHeader().setPreferredSize(new Dimension(0, 40));
@@ -590,7 +590,7 @@ public class WarehousePanel extends javax.swing.JPanel {
         @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
             JLabel lbl = (JLabel) super.getTableCellRendererComponent(t, v, s, f, r, c);
             lbl.setHorizontalAlignment(SwingConstants.CENTER);
-            lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+            lbl.setFont(new Font("Roboto", Font.BOLD, 12));
             lbl.setOpaque(true);
             String status = v != null ? v.toString() : "";
             if (!s) {
@@ -636,8 +636,8 @@ public class WarehousePanel extends javax.swing.JPanel {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         // Label style
-        Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-        Font inputFont = new Font("Segoe UI", Font.PLAIN, 13);
+        Font labelFont = new Font("Roboto", Font.BOLD, 13);
+        Font inputFont = new Font("Roboto", Font.PLAIN, 13);
 
         // MA CN
         gbc.gridx = 0; gbc.gridy = 0;

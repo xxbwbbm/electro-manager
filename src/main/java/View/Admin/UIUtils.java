@@ -1,42 +1,39 @@
 package View.Admin;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import java.awt.*;
+import Common.AppTheme;
+import javax.swing.JButton;
 
-public class UIUtils {
+/**
+ * Tiện ích định dạng nút cho các màn hình quản trị.
+ *
+ * <p>Trước đây mỗi loại nút có một màu riêng (xanh lá, xanh dương, tím, cyan...)
+ * khiến giao diện rối mắt. Nay chỉ còn 3 vai trò theo design system
+ * ({@link AppTheme}):</p>
+ * <ul>
+ *   <li><b>Nguy hiểm</b> (đỏ): xoá.</li>
+ *   <li><b>Phụ</b> (viền xám): huỷ, quay lại, làm mới.</li>
+ *   <li><b>Chính</b> (chàm): mọi thao tác còn lại — thêm, lưu, tìm, lọc, cập nhật...</li>
+ * </ul>
+ */
+public final class UIUtils {
 
-    /**
-     * Styles a JButton based on its text, using a flat design standard.
-     */
+    private UIUtils() {
+    }
+
+    /** Định dạng nút dựa trên nhãn của nút. */
     public static void styleButton(JButton btn) {
-        // Flat Look & Feel settings
-        btn.setOpaque(true);
-        btn.setBorderPainted(false);
         btn.setFocusPainted(false);
-        btn.setContentAreaFilled(true);
-        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        btn.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        btn.setForeground(Color.WHITE);
-        
-        // Default flat border for spacing
-        btn.setBorder(new EmptyBorder(8, 15, 8, 15));
+        btn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn.setFont(AppTheme.font(java.awt.Font.BOLD, 13));
 
         String text = btn.getText() != null ? btn.getText().toLowerCase() : "";
-
-        // Assign colors based on functional keywords
-        if (text.contains("xóa") || text.equals("x")) {
-            btn.setBackground(new Color(220, 53, 69)); // Red (Delete)
-        } else if (text.contains("thêm") || text.contains("lưu")) {
-            btn.setBackground(new Color(40, 167, 69)); // Green (Add/Save)
-        } else if (text.contains("sửa") || text.contains("lọc") || text.contains("tìm")) {
-            btn.setBackground(new Color(0, 123, 255)); // Blue (Edit/Filter/Search)
-        } else if (text.contains("cập nhật") || text.contains("đổi") || text.contains("chuyển") || text.contains("loại sản phẩm") || text.contains("sản phẩm")  || text.contains("chi tiết")) {
-            btn.setBackground(new Color(111, 66, 193)); // Purple (Update/Switch/Details)
-        } else if (text.contains("hủy") || text.contains("quay lại") || text.contains("hủy bỏ")) {
-            btn.setBackground(new Color(108, 117, 125)); // Gray (Cancel/Back)
+        if (text.contains("xóa") || text.contains("xoá") || text.equals("x")) {
+            AppTheme.danger(btn);
+        } else if (text.contains("hủy") || text.contains("huỷ") || text.contains("quay lại")
+                || text.contains("làm mới") || text.contains("đóng")) {
+            AppTheme.secondary(btn);
         } else {
-            btn.setBackground(new Color(23, 162, 184)); // Cyan (Default info)
+            AppTheme.primary(btn);
         }
     }
 }

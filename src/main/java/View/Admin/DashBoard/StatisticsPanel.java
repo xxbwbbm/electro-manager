@@ -44,11 +44,11 @@ public class StatisticsPanel extends JPanel {
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel lbl = new JLabel("Lọc theo thời gian:");
-        lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lbl.setFont(new Font("Roboto", Font.BOLD, 13));
         lbl.setForeground(new Color(51, 65, 85));
 
         JLabel lblFrom = new JLabel("Từ ngày:");
-        lblFrom.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblFrom.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblFrom.setForeground(new Color(71, 85, 105));
 
         Calendar cal = Calendar.getInstance();
@@ -58,7 +58,7 @@ public class StatisticsPanel extends JPanel {
         spinnerFrom.setPreferredSize(new Dimension(110, 28));
 
         JLabel lblTo = new JLabel("Đến ngày:");
-        lblTo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblTo.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblTo.setForeground(new Color(71, 85, 105));
 
         spinnerTo = new JSpinner(new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH));
@@ -91,7 +91,7 @@ public class StatisticsPanel extends JPanel {
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JPanel c1 = card("Tổng hóa đơn", "—", new Color(37, 99, 235), new Color(219, 234, 254));
+        JPanel c1 = card("Tổng hóa đơn", "—", new Color(79, 70, 229), new Color(219, 234, 254));
         JPanel c2 = card("Tổng doanh thu (VND)", "—", new Color(5, 150, 105), new Color(209, 250, 229));
 
         lblTongDonValue = findLabel(c1);
@@ -114,11 +114,11 @@ public class StatisticsPanel extends JPanel {
         stripe.setPreferredSize(new Dimension(4, 0));
 
         JLabel lblTitle = new JLabel(title);
-        lblTitle.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        lblTitle.setFont(new Font("Roboto", Font.PLAIN, 11));
         lblTitle.setForeground(new Color(100, 116, 139));
 
         JLabel lblVal = new JLabel(val);
-        lblVal.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        lblVal.setFont(new Font("Roboto", Font.BOLD, 26));
         lblVal.setForeground(accent);
         lblVal.putClientProperty("valueLabel", Boolean.TRUE);
 
@@ -145,7 +145,7 @@ public class StatisticsPanel extends JPanel {
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel title = new JLabel("Hóa đơn gần đây");
-        title.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        title.setFont(new Font("Roboto", Font.BOLD, 13));
         title.setForeground(new Color(30, 41, 59));
         title.setBorder(new EmptyBorder(0, 0, 12, 0));
 
@@ -155,7 +155,7 @@ public class StatisticsPanel extends JPanel {
         };
 
         JTable table = new JTable(tableModel);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.setFont(new Font("Roboto", Font.PLAIN, 13));
         table.setRowHeight(36);
         table.setShowVerticalLines(false);
         table.setGridColor(new Color(241, 245, 249));
@@ -163,7 +163,7 @@ public class StatisticsPanel extends JPanel {
         table.setSelectionForeground(new Color(30, 41, 59));
 
         JTableHeader header = table.getTableHeader();
-        header.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        header.setFont(new Font("Roboto", Font.BOLD, 12));
         header.setBackground(new Color(248, 250, 252));
         header.setForeground(new Color(71, 85, 105));
         header.setBorder(new MatteBorder(0, 0, 1, 0, new Color(226, 232, 240)));

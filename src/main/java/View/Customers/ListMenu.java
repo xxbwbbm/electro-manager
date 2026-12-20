@@ -18,15 +18,15 @@ public class ListMenu extends javax.swing.JPanel {
     private int selectedIndex = -1;
     private java.util.List<JPanel> menuButtons = new java.util.ArrayList<>();
 
-    // Styling constants
-    private static final Color ITEM_BG = new Color(255, 255, 255, 180);         // Semi-transparent white
-    private static final Color ITEM_BG_HOVER = new Color(255, 255, 255, 230);   // Brighter on hover
-    private static final Color ITEM_BG_SELECTED = new Color(255, 255, 255, 255); // Fully opaque when selected
-    private static final Color TEXT_COLOR = new Color(80, 60, 120);              // Purple-ish text
-    private static final Color TEXT_SELECTED = new Color(101, 78, 163);          // Matches gradient start color
-    private static final Font ITEM_FONT = new Font("Segoe UI", Font.PLAIN, 14);
-    private static final Font ITEM_FONT_SELECTED = new Font("Segoe UI", Font.BOLD, 14);
-    private static final int CORNER_RADIUS = 12;
+    // Styling constants — xem Common.AppTheme (nền "board" chàm đậm, mục chọn màu chàm)
+    private static final Color ITEM_BG = new Color(255, 255, 255, 0);           // trong suốt
+    private static final Color ITEM_BG_HOVER = new Color(255, 255, 255, 22);    // sáng nhẹ khi hover
+    private static final Color ITEM_BG_SELECTED = Common.AppTheme.PRIMARY;      // mục đang mở
+    private static final Color TEXT_COLOR = new Color(0xC7D2FE);                // indigo-200
+    private static final Color TEXT_SELECTED = Color.WHITE;
+    private static final Font ITEM_FONT = Common.AppTheme.font(Font.PLAIN, 14);
+    private static final Font ITEM_FONT_SELECTED = Common.AppTheme.font(Font.BOLD, 14);
+    private static final int CORNER_RADIUS = 10;
 
     public void addEventMenuSelected(EventMenuSelected event) {
         this.event = event;
@@ -84,11 +84,6 @@ public class ListMenu extends javax.swing.JPanel {
                 g2.setColor(bg);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), CORNER_RADIUS, CORNER_RADIUS);
 
-                // Draw subtle left accent bar when selected
-                if (selectedIndex == index) {
-                    g2.setColor(TEXT_SELECTED);
-                    g2.fillRoundRect(0, 4, 4, getHeight() - 8, 4, 4);
-                }
 
                 g2.dispose();
             }
@@ -100,7 +95,7 @@ public class ListMenu extends javax.swing.JPanel {
         item.setMaximumSize(new Dimension(240, 40));
         item.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        JLabel label = new JLabel("   " + text);
+        JLabel label = new JLabel("    " + text);
         label.setFont(ITEM_FONT);
         label.setForeground(TEXT_COLOR);
         item.add(label, BorderLayout.CENTER);
@@ -111,7 +106,7 @@ public class ListMenu extends javax.swing.JPanel {
             public void mouseEntered(MouseEvent e) {
                 item.putClientProperty("hovered", Boolean.TRUE);
                 if (selectedIndex != index) {
-                    label.setForeground(TEXT_SELECTED);
+                    label.setForeground(Color.WHITE);
                 }
                 item.repaint();
             }
@@ -194,7 +189,7 @@ public class ListMenu extends javax.swing.JPanel {
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(0, 0, 0, 40)); // subtle dark background for the user panel
+                g2.setColor(new Color(255, 255, 255, 16)); // khối thông tin người dùng
                 g2.fillRoundRect(10, 0, getWidth() - 20, getHeight(), 12, 12);
                 g2.dispose();
             }
@@ -204,7 +199,7 @@ public class ListMenu extends javax.swing.JPanel {
 
         fullnameLabel = new JLabel("fullname");
         fullnameLabel.setForeground(new Color(255, 255, 255, 220));
-        fullnameLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        fullnameLabel.setFont(new Font("Roboto", Font.BOLD, 13));
         fullnameLabel.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         fullnameLabel.addMouseListener(new MouseAdapter() {

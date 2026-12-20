@@ -17,11 +17,13 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
      */
     public ForgottedPasswordView() {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, null, null);
         setLocationRelativeTo(null);
     }
 
     public ForgottedPasswordView(String fullname, String gmail, String number, String address, String expectedOtp) {
         initComponents();
+        View.Common.AuthLayout.apply(this, jPanel3, null, null);
         setLocationRelativeTo(null);
         
         accountField.putClientProperty("JTextField.placeholderText", "Tên tài khoản, số điện thoại, hoặc email...");
@@ -50,10 +52,10 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(204, 153, 255));
+        setBackground(new java.awt.Color(238, 242, 255));
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        jPanel1.setBackground(new java.awt.Color(204, 153, 255));
+        jPanel1.setBackground(new java.awt.Color(238, 242, 255));
 
         jPanel2.setPreferredSize(new java.awt.Dimension(937, 524));
         jPanel2.setRequestFocusEnabled(false);
@@ -65,7 +67,7 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
         nextButton.setText("Tiếp Theo");
         nextButton.addActionListener(this::nextButtonActionPerformed);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Roboto", 1, 24)); // NOI18N
         jLabel2.setText("Quên mật khẩu");
 
         jTextArea1.setEditable(false);
@@ -86,8 +88,8 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
 
         jLabel3.setText("Trở lại đăng nhập?");
 
-        signInLink.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        signInLink.setForeground(new java.awt.Color(204, 51, 255));
+        signInLink.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        signInLink.setForeground(new java.awt.Color(79, 70, 229));
         signInLink.setText("Đăng nhập");
         signInLink.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -97,8 +99,8 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
 
         jLabel4.setText("Bạn chưa có tài khoản?");
 
-        signUpLink.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        signUpLink.setForeground(new java.awt.Color(204, 51, 255));
+        signUpLink.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        signUpLink.setForeground(new java.awt.Color(79, 70, 229));
         signUpLink.setText("Đăng ký");
         signUpLink.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -285,7 +287,7 @@ public class ForgottedPasswordView extends javax.swing.JFrame {
      */
     public static void main(String args[]) {        
         try {
-            com.formdev.flatlaf.FlatLightLaf.setup(); 
+            Common.AppTheme.setup(); 
         } catch (Exception ex) {
             System.err.println("Không thể khởi tạo FlatLaf");
         }

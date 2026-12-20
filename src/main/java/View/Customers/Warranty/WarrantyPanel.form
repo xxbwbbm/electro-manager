@@ -80,7 +80,7 @@
         <Component class="javax.swing.JLabel" name="jLabel1">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Segoe UI" size="20" style="0"/>
+              <Font name="Roboto" size="20" style="0"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Tra c&#x1ee9;u b&#x1ea3;o h&#xe0;nh"/>
           </Properties>
@@ -126,7 +126,7 @@
         <Component class="javax.swing.JLabel" name="jLabel2">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Segoe UI" size="24" style="3"/>
+              <Font name="Roboto" size="24" style="3"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="Nh&#x1ead;p th&#xf4;ng tin tra c&#x1ee9;u"/>

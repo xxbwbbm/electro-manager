@@ -90,11 +90,11 @@ public class BillPanel extends javax.swing.JPanel {
         leftHeader.setOpaque(false);
         
         JLabel lblTitle = new JLabel("Quản lý đơn nhập hàng");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblTitle.setForeground(new Color(30, 41, 59));
         
         lblLastUpdate = new JLabel("Chưa cập nhật");
-        lblLastUpdate.setFont(new Font("Segoe UI", Font.ITALIC, 11));
+        lblLastUpdate.setFont(new Font("Roboto", Font.ITALIC, 11));
         lblLastUpdate.setForeground(new Color(148, 163, 184));
         
         leftHeader.add(lblTitle);
@@ -155,7 +155,7 @@ public class BillPanel extends javax.swing.JPanel {
         txtSearch.setPreferredSize(new Dimension(0, 35));
         txtSearch.setBackground(new Color(248, 250, 252));
         txtSearch.setForeground(Color.GRAY);
-        txtSearch.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtSearch.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtSearch.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
 
         txtSearch.addFocusListener(new FocusAdapter() {
@@ -180,8 +180,8 @@ public class BillPanel extends javax.swing.JPanel {
 
         listTable = new JTable(listModel);
         listTable.setRowHeight(35);
-        listTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        listTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
+        listTable.setFont(new Font("Roboto", Font.PLAIN, 14));
+        listTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 14));
         listTable.getTableHeader().setBackground(new Color(241, 245, 249));
         listTable.getTableHeader().setForeground(new Color(100, 116, 139));
         listTable.getTableHeader().setPreferredSize(new Dimension(0, 35));
@@ -272,7 +272,7 @@ public class BillPanel extends javax.swing.JPanel {
         });
         
         lblDetailTitle = new JLabel("Chi tiết phiếu nhập");
-        lblDetailTitle.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        lblDetailTitle.setFont(new Font("Roboto", Font.BOLD, 20));
         lblDetailTitle.setForeground(new Color(30, 41, 59));
         
         leftHeader.add(btnBack);
@@ -337,7 +337,7 @@ public class BillPanel extends javax.swing.JPanel {
         txtDetailSearch.setPreferredSize(new Dimension(0, 35));
         txtDetailSearch.setBackground(new Color(248, 250, 252));
         txtDetailSearch.setForeground(Color.GRAY);
-        txtDetailSearch.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        txtDetailSearch.setFont(new Font("Roboto", Font.PLAIN, 14));
         txtDetailSearch.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
 
         txtDetailSearch.addFocusListener(new FocusAdapter() {
@@ -362,8 +362,8 @@ public class BillPanel extends javax.swing.JPanel {
 
         detailTable = new JTable(detailModel);
         detailTable.setRowHeight(35);
-        detailTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-        detailTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
+        detailTable.setFont(new Font("Roboto", Font.PLAIN, 14));
+        detailTable.getTableHeader().setFont(new Font("Roboto", Font.BOLD, 14));
         detailTable.getTableHeader().setBackground(new Color(241, 245, 249));
         detailTable.getTableHeader().setForeground(new Color(100, 116, 139));
         detailTable.getTableHeader().setPreferredSize(new Dimension(0, 35));
@@ -507,8 +507,8 @@ public class BillPanel extends javax.swing.JPanel {
         gbc.insets = new Insets(8, 10, 8, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-        Font inputFont = new Font("Segoe UI", Font.PLAIN, 14);
+        Font labelFont = new Font("Roboto", Font.BOLD, 13);
+        Font inputFont = new Font("Roboto", Font.PLAIN, 14);
 
         JTextField txtMaBienthe = new JTextField();
         if (isEditMode) {
@@ -649,8 +649,8 @@ public class BillPanel extends javax.swing.JPanel {
         gbc.insets = new Insets(8, 10, 8, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        Font labelFont = new Font("Segoe UI", Font.BOLD, 13);
-        Font inputFont = new Font("Segoe UI", Font.PLAIN, 14);
+        Font labelFont = new Font("Roboto", Font.BOLD, 13);
+        Font inputFont = new Font("Roboto", Font.PLAIN, 14);
 
         JTextField txtSupplier = new JTextField();
         JTextField txtMaNV = new JTextField();

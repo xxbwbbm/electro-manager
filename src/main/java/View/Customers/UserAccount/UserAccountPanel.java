@@ -25,11 +25,11 @@ public class UserAccountPanel extends javax.swing.JPanel {
     private static final Color HOVER_BG = new Color(241, 245, 249);
     
     // Standard Colors for buttons
-    private static final Color COLOR_GREEN = new Color(40, 167, 69);
+    private static final Color COLOR_GREEN = new Color(22, 163, 74);
     private static final Color COLOR_GREEN_HOVER = new Color(33, 136, 56);
-    private static final Color COLOR_BLUE = new Color(0, 123, 255);
+    private static final Color COLOR_BLUE = new Color(79, 70, 229);
     private static final Color COLOR_BLUE_HOVER = new Color(0, 105, 217);
-    private static final Color COLOR_RED = new Color(220, 53, 69);
+    private static final Color COLOR_RED = new Color(220, 38, 38);
     private static final Color COLOR_RED_HOVER = new Color(200, 35, 51);
 
     private ProfileDAO.Profile profile;
@@ -108,7 +108,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
                 g2.fillOval(0, 0, getWidth(), getHeight());
                 // Draw initial letter
                 g2.setColor(ACCENT_PRIMARY);
-                g2.setFont(new Font("Segoe UI", Font.BOLD, 22));
+                g2.setFont(new Font("Roboto", Font.BOLD, 22));
                 FontMetrics fm = g2.getFontMetrics();
                 String initial = "U";
                 if (profile != null && profile.hoTen != null && !profile.hoTen.isEmpty()) {
@@ -129,11 +129,11 @@ public class UserAccountPanel extends javax.swing.JPanel {
         userInfoTextPanel.setOpaque(false);
 
         lblUsernameValue = new JLabel("Đang tải...");
-        lblUsernameValue.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblUsernameValue.setFont(new Font("Roboto", Font.BOLD, 14));
         lblUsernameValue.setForeground(TEXT_PRIMARY);
 
         JLabel lblEditProfile = new JLabel("Sửa hồ sơ");
-        lblEditProfile.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        lblEditProfile.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblEditProfile.setForeground(TEXT_SECONDARY);
         lblEditProfile.setCursor(new Cursor(Cursor.HAND_CURSOR));
         lblEditProfile.addMouseListener(new MouseAdapter() {
@@ -165,7 +165,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
 
         // Section Title: Tài khoản của tôi
         JLabel lblSectionAccount = new JLabel("Tài khoản của tôi");
-        lblSectionAccount.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblSectionAccount.setFont(new Font("Roboto", Font.BOLD, 13));
         lblSectionAccount.setForeground(TEXT_PRIMARY);
         lblSectionAccount.setBorder(new EmptyBorder(5, 10, 5, 10));
         lblSectionAccount.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -186,7 +186,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
 
         // Section Title: Ưu đãi & Tích lũy
         JLabel lblSectionLoyalty = new JLabel("Ưu đãi thành viên");
-        lblSectionLoyalty.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblSectionLoyalty.setFont(new Font("Roboto", Font.BOLD, 13));
         lblSectionLoyalty.setForeground(TEXT_PRIMARY);
         lblSectionLoyalty.setBorder(new EmptyBorder(5, 10, 5, 10));
         lblSectionLoyalty.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -258,7 +258,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel label = new JLabel(title);
-        label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        label.setFont(new Font("Roboto", Font.PLAIN, 13));
         label.setForeground(TEXT_SECONDARY);
         panel.add(label, BorderLayout.CENTER);
 
@@ -290,7 +290,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
             item.setBackground(null);
             JLabel lbl = (JLabel) item.getComponent(0);
             lbl.setForeground(TEXT_SECONDARY);
-            lbl.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            lbl.setFont(new Font("Roboto", Font.PLAIN, 13));
         }
 
         // Set active
@@ -298,7 +298,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         activePanel.setBackground(HOVER_BG);
         JLabel lblActive = (JLabel) activePanel.getComponent(0);
         lblActive.setForeground(ACCENT_PRIMARY);
-        lblActive.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        lblActive.setFont(new Font("Roboto", Font.PLAIN, 13));
         repaint();
     }
 
@@ -318,11 +318,11 @@ public class UserAccountPanel extends javax.swing.JPanel {
         headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER_LIGHT));
 
         JLabel titleLabel = new JLabel("Hồ sơ của tôi");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        titleLabel.setFont(new Font("Roboto", Font.BOLD, 20));
         titleLabel.setForeground(TEXT_PRIMARY);
 
         JLabel subLabel = new JLabel("Quản lý thông tin hồ sơ để bảo mật tài khoản");
-        subLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subLabel.setFont(new Font("Roboto", Font.PLAIN, 12));
         subLabel.setForeground(TEXT_SECONDARY);
         subLabel.setBorder(new EmptyBorder(5, 0, 10, 0));
 
@@ -341,20 +341,20 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 1. Username
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.25;
         JLabel lblUser = new JLabel("Tên đăng nhập:");
-        lblUser.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblUser.setFont(new Font("Roboto", Font.BOLD, 13));
         lblUser.setForeground(TEXT_SECONDARY);
         formPanel.add(lblUser, gbc);
 
         gbc.gridx = 1; gbc.weightx = 0.75;
         lblUsernameValue = new JLabel("Loading...");
-        lblUsernameValue.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        lblUsernameValue.setFont(new Font("Roboto", Font.PLAIN, 14));
         lblUsernameValue.setForeground(TEXT_PRIMARY);
         formPanel.add(lblUsernameValue, gbc);
 
         // 2. Họ tên
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblName = new JLabel("Họ và tên:");
-        lblName.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblName.setFont(new Font("Roboto", Font.BOLD, 13));
         lblName.setForeground(TEXT_SECONDARY);
         formPanel.add(lblName, gbc);
 
@@ -365,7 +365,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 3. Email
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblMail = new JLabel("Địa chỉ Email:");
-        lblMail.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblMail.setFont(new Font("Roboto", Font.BOLD, 13));
         lblMail.setForeground(TEXT_SECONDARY);
         formPanel.add(lblMail, gbc);
 
@@ -376,7 +376,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 4. Số điện thoại
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblPhone = new JLabel("Số điện thoại:");
-        lblPhone.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblPhone.setFont(new Font("Roboto", Font.BOLD, 13));
         lblPhone.setForeground(TEXT_SECONDARY);
         formPanel.add(lblPhone, gbc);
 
@@ -387,7 +387,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 5. Giới tính
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblGender = new JLabel("Giới tính:");
-        lblGender.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblGender.setFont(new Font("Roboto", Font.BOLD, 13));
         lblGender.setForeground(TEXT_SECONDARY);
         formPanel.add(lblGender, gbc);
 
@@ -404,7 +404,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 6. Ngày sinh
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblDob = new JLabel("Ngày sinh:");
-        lblDob.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblDob.setFont(new Font("Roboto", Font.BOLD, 13));
         lblDob.setForeground(TEXT_SECONDARY);
         formPanel.add(lblDob, gbc);
 
@@ -455,11 +455,11 @@ public class UserAccountPanel extends javax.swing.JPanel {
         headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER_LIGHT));
 
         JLabel titleLabel = new JLabel("Địa chỉ của tôi");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        titleLabel.setFont(new Font("Roboto", Font.BOLD, 20));
         titleLabel.setForeground(TEXT_PRIMARY);
 
         JLabel subLabel = new JLabel("Quản lý thông tin địa chỉ giao hàng và nhận hàng");
-        subLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subLabel.setFont(new Font("Roboto", Font.PLAIN, 12));
         subLabel.setForeground(TEXT_SECONDARY);
         subLabel.setBorder(new EmptyBorder(5, 0, 10, 0));
 
@@ -477,7 +477,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
 
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.25;
         JLabel lblAddr = new JLabel("Địa chỉ nhận hàng:");
-        lblAddr.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblAddr.setFont(new Font("Roboto", Font.BOLD, 13));
         lblAddr.setForeground(TEXT_SECONDARY);
         contentPanel.add(lblAddr, gbc);
 
@@ -485,7 +485,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         taDiaChi = new JTextArea(4, 30);
         taDiaChi.setLineWrap(true);
         taDiaChi.setWrapStyleWord(true);
-        taDiaChi.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        taDiaChi.setFont(new Font("Roboto", Font.PLAIN, 14));
         taDiaChi.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(BORDER_LIGHT, 1),
             BorderFactory.createEmptyBorder(8, 12, 8, 12)
@@ -512,7 +512,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // Graphic Placeholder
         gbc.gridx = 1; gbc.gridy++; gbc.insets = new Insets(30, 10, 10, 10);
         JLabel lblTruck = new JLabel("Hàng hóa sẽ được vận chuyển trực tiếp đến địa chỉ mặc định này cúa bạn!");
-        lblTruck.setFont(new Font("Segoe UI", Font.ITALIC, 13));
+        lblTruck.setFont(new Font("Roboto", Font.ITALIC, 13));
         lblTruck.setForeground(TEXT_SECONDARY);
         contentPanel.add(lblTruck, gbc);
 
@@ -531,11 +531,11 @@ public class UserAccountPanel extends javax.swing.JPanel {
         headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER_LIGHT));
 
         JLabel titleLabel = new JLabel("Đổi mật khẩu");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        titleLabel.setFont(new Font("Roboto", Font.BOLD, 20));
         titleLabel.setForeground(TEXT_PRIMARY);
 
         JLabel subLabel = new JLabel("Để bảo mật tài khoản, vui lòng không chia sẻ mật khẩu cho người khác");
-        subLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subLabel.setFont(new Font("Roboto", Font.PLAIN, 12));
         subLabel.setForeground(TEXT_SECONDARY);
         subLabel.setBorder(new EmptyBorder(5, 0, 10, 0));
 
@@ -554,7 +554,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 1. Current Pass
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.25;
         JLabel lblOldPass = new JLabel("Mật khẩu cũ:");
-        lblOldPass.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblOldPass.setFont(new Font("Roboto", Font.BOLD, 13));
         lblOldPass.setForeground(TEXT_SECONDARY);
         contentPanel.add(lblOldPass, gbc);
 
@@ -565,7 +565,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 2. New Pass
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblNewPass = new JLabel("Mật khẩu mới:");
-        lblNewPass.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblNewPass.setFont(new Font("Roboto", Font.BOLD, 13));
         lblNewPass.setForeground(TEXT_SECONDARY);
         contentPanel.add(lblNewPass, gbc);
 
@@ -576,7 +576,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         // 3. Confirm Pass
         gbc.gridx = 0; gbc.gridy++; gbc.weightx = 0.25;
         JLabel lblConfPass = new JLabel("Xác nhận mật khẩu:");
-        lblConfPass.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblConfPass.setFont(new Font("Roboto", Font.BOLD, 13));
         lblConfPass.setForeground(TEXT_SECONDARY);
         contentPanel.add(lblConfPass, gbc);
 
@@ -618,11 +618,11 @@ public class UserAccountPanel extends javax.swing.JPanel {
         headerPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER_LIGHT));
 
         JLabel titleLabel = new JLabel("Điểm tích lũy & Hạng thành viên");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        titleLabel.setFont(new Font("Roboto", Font.BOLD, 20));
         titleLabel.setForeground(TEXT_PRIMARY);
 
         JLabel subLabel = new JLabel("Tích lũy điểm khi mua hàng tại hệ thống để đổi ưu đãi cực lớn!");
-        subLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subLabel.setFont(new Font("Roboto", Font.PLAIN, 12));
         subLabel.setForeground(TEXT_SECONDARY);
         subLabel.setBorder(new EmptyBorder(5, 0, 10, 0));
 
@@ -662,12 +662,12 @@ public class UserAccountPanel extends javax.swing.JPanel {
         pnlCardTop.setOpaque(false);
         
         lblTierName = new JLabel("MEMBER");
-        lblTierName.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        lblTierName.setFont(new Font("Roboto", Font.BOLD, 22));
         lblTierName.setForeground(Color.WHITE);
         pnlCardTop.add(lblTierName, BorderLayout.WEST);
 
         JLabel lblLogo = new JLabel("");
-        lblLogo.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        lblLogo.setFont(new Font("Roboto", Font.BOLD, 28));
         lblLogo.setForeground(Color.WHITE);
         pnlCardTop.add(lblLogo, BorderLayout.EAST);
 
@@ -677,12 +677,12 @@ public class UserAccountPanel extends javax.swing.JPanel {
         pnlCardCenter.setOpaque(false);
         
         lblUserPointsName = new JLabel("Khách hàng: Loading...");
-        lblUserPointsName.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblUserPointsName.setFont(new Font("Roboto", Font.BOLD, 14));
         lblUserPointsName.setForeground(new Color(255, 255, 255, 220));
         pnlCardCenter.add(lblUserPointsName, BorderLayout.WEST);
 
         lblPointsCardValue = new JLabel("0 Điểm");
-        lblPointsCardValue.setFont(new Font("Segoe UI", Font.BOLD, 30));
+        lblPointsCardValue.setFont(new Font("Roboto", Font.BOLD, 30));
         lblPointsCardValue.setForeground(Color.WHITE);
         pnlCardCenter.add(lblPointsCardValue, BorderLayout.EAST);
 
@@ -694,7 +694,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         pnlPointsDetail.setOpaque(false);
 
         JLabel lblProgTitle = new JLabel("Tiến trình thăng hạng của bạn:");
-        lblProgTitle.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblProgTitle.setFont(new Font("Roboto", Font.BOLD, 13));
         lblProgTitle.setForeground(TEXT_PRIMARY);
         pnlPointsDetail.add(lblProgTitle);
         pnlPointsDetail.add(Box.createVerticalStrut(8));
@@ -709,7 +709,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
         pnlPointsDetail.add(Box.createVerticalStrut(8));
 
         lblNextTierPromo = new JLabel("Tích lũy thêm điểm để nhận hạng tiếp theo.");
-        lblNextTierPromo.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+        lblNextTierPromo.setFont(new Font("Roboto", Font.ITALIC, 12));
         lblNextTierPromo.setForeground(TEXT_SECONDARY);
         pnlPointsDetail.add(lblNextTierPromo);
 
@@ -725,7 +725,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
 
     private JTextField createStyledTextField() {
         JTextField tf = new JTextField();
-        tf.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        tf.setFont(new Font("Roboto", Font.PLAIN, 14));
         tf.setForeground(TEXT_PRIMARY);
         tf.setCaretColor(ACCENT_PRIMARY);
         tf.setBorder(BorderFactory.createCompoundBorder(
@@ -754,7 +754,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
 
     private JPasswordField createStyledPasswordField() {
         JPasswordField pf = new JPasswordField();
-        pf.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        pf.setFont(new Font("Roboto", Font.PLAIN, 14));
         pf.setForeground(TEXT_PRIMARY);
         pf.setCaretColor(ACCENT_PRIMARY);
         pf.setBorder(BorderFactory.createCompoundBorder(
@@ -799,7 +799,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
                 super.paintComponent(g);
             }
         };
-        btn.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        btn.setFont(new Font("Roboto", Font.BOLD, 13));
         btn.setForeground(Color.WHITE);
         btn.setContentAreaFilled(false);
         btn.setBorderPainted(false);
@@ -914,7 +914,7 @@ public class UserAccountPanel extends javax.swing.JPanel {
             final JDialog progressDlg = new JDialog((java.awt.Frame) SwingUtilities.getWindowAncestor(this), "Gửi OTP", true);
             progressDlg.setLayout(new BorderLayout());
             JLabel lblStatus = new JLabel("Đang gửi mã xác thực tới email " + newEmail + "...", JLabel.CENTER);
-            lblStatus.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            lblStatus.setFont(new Font("Roboto", Font.PLAIN, 13));
             lblStatus.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
             progressDlg.add(lblStatus, BorderLayout.CENTER);
             progressDlg.setSize(400, 120);

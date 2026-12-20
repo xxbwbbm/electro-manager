@@ -47,7 +47,7 @@ public class PurchaseHistoryPanel extends JPanel {
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setOpaque(false);
         JLabel lblTitle = new JLabel("Lịch sử mua hàng");
-        lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        lblTitle.setFont(new Font("Roboto", Font.BOLD, 24));
         lblTitle.setBorder(new EmptyBorder(0, 0, 15, 0));
         headerPanel.add(lblTitle, BorderLayout.NORTH);
 
@@ -61,7 +61,7 @@ public class PurchaseHistoryPanel extends JPanel {
 
         for (String status : statuses) {
             JToggleButton btnTab = new JToggleButton(status);
-            btnTab.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            btnTab.setFont(new Font("Roboto", Font.PLAIN, 14));
             btnTab.setFocusPainted(false);
             btnTab.setCursor(new Cursor(Cursor.HAND_CURSOR));
             btnTab.setBackground(Color.WHITE);
@@ -130,7 +130,7 @@ public class PurchaseHistoryPanel extends JPanel {
         p.setOpaque(false);
         p.setBorder(new EmptyBorder(50, 0, 50, 0));
         JLabel lbl = new JLabel(message);
-        lbl.setFont(new Font("Segoe UI", Font.ITALIC, 16));
+        lbl.setFont(new Font("Roboto", Font.ITALIC, 16));
         lbl.setForeground(Color.GRAY);
         p.add(lbl);
         return p;
@@ -154,10 +154,10 @@ public class PurchaseHistoryPanel extends JPanel {
         top.setBorder(new EmptyBorder(0, 0, 10, 0));
 
         JLabel lblIdDate = new JLabel("Đơn hàng #" + order.orderId + "  •  " + (order.orderDate != null ? sdf.format(order.orderDate) : ""));
-        lblIdDate.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblIdDate.setFont(new Font("Roboto", Font.BOLD, 14));
         
         JLabel lblStatus = new JLabel(order.status == null ? "Không rõ" : order.status);
-        lblStatus.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblStatus.setFont(new Font("Roboto", Font.BOLD, 14));
         lblStatus.setForeground(getStatusColor(order.status));
 
         top.add(lblIdDate, BorderLayout.WEST);
@@ -174,10 +174,10 @@ public class PurchaseHistoryPanel extends JPanel {
             itemRow.setBorder(new EmptyBorder(5, 0, 5, 0));
             
             JLabel lblName = new JLabel("<html><body style='width: 300px'>" + item.productName + "</body></html>");
-            lblName.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            lblName.setFont(new Font("Roboto", Font.PLAIN, 14));
             
             JLabel lblPriceQty = new JLabel(formatter.format(item.price) + "đ x " + item.quantity);
-            lblPriceQty.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            lblPriceQty.setFont(new Font("Roboto", Font.PLAIN, 14));
             lblPriceQty.setForeground(Color.GRAY);
             
             itemRow.add(lblName, BorderLayout.WEST);
@@ -194,11 +194,11 @@ public class PurchaseHistoryPanel extends JPanel {
         ));
         
         JLabel lblTotalText = new JLabel("Thành tiền:");
-        lblTotalText.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        lblTotalText.setFont(new Font("Roboto", Font.PLAIN, 16));
         
         JLabel lblTotalVal = new JLabel(formatter.format(order.finalAmount) + "đ");
-        lblTotalVal.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lblTotalVal.setForeground(new Color(220, 53, 69));
+        lblTotalVal.setFont(new Font("Roboto", Font.BOLD, 18));
+        lblTotalVal.setForeground(new Color(220, 38, 38));
         
         JPanel totalPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         totalPanel.setOpaque(false);
@@ -219,13 +219,13 @@ public class PurchaseHistoryPanel extends JPanel {
         switch (status) {
             case "Hoàn thành": 
             case "Đã giao":
-            case "Đã thanh toán": return new Color(40, 167, 69); // Green
+            case "Đã thanh toán": return new Color(22, 163, 74); // Green
             case "Đang giao": 
             case "Đang chuẩn bị hàng":
-            case "Đang xử lý": return new Color(0, 123, 255); // Blue
+            case "Đang xử lý": return new Color(79, 70, 229); // Blue
             case "Chờ thanh toán":
             case "Chờ xác nhận": return new Color(255, 193, 7); // Yellow/Orange
-            case "Đã hủy": return new Color(220, 53, 69); // Red
+            case "Đã hủy": return new Color(220, 38, 38); // Red
             default: return Color.GRAY;
         }
     }
