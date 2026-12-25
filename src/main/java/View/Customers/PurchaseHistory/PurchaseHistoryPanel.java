@@ -16,7 +16,7 @@ import javax.swing.border.LineBorder;
 public class PurchaseHistoryPanel extends JPanel {
 
     private final Color COLOR_BG = new Color(245, 247, 250);
-    private final Color COLOR_PRIMARY = new Color(26, 115, 232);
+    private final Color COLOR_PRIMARY = new Color(79, 70, 229);
     private PurchaseHistoryDAO dao;
     private long currentCustomerId = -1;
     

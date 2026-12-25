@@ -49,14 +49,14 @@ public class KPICard extends JPanel {
 
         // Title
         lblTitle = new JLabel(title);
-        lblTitle.setFont(new Font("Roboto", Font.PLAIN, 11));
+        lblTitle.setFont(new Font("Roboto", Font.PLAIN, 12));
         lblTitle.setForeground(new Color(100, 116, 139));
         lblTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // Value
         lblValue = new JLabel("—");
         lblValue.setFont(new Font("Roboto", Font.BOLD, 26));
-        lblValue.setForeground(accentColor);
+        lblValue.setForeground(Common.AppTheme.INK); // số liệu luôn màu mực; màu nhấn chỉ ở thanh bên trái
         lblValue.setAlignmentX(Component.LEFT_ALIGNMENT);
         lblValue.setBorder(new EmptyBorder(2, 0, 4, 0));
 

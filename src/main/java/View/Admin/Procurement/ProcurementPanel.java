@@ -467,12 +467,6 @@ public class ProcurementPanel extends javax.swing.JPanel {
 
         // Ẩn nút theo quyền
         btnDelete.setVisible(Controller.Admin.PermissionService.canDelete("Don hang"));
-        // Nếu không có quyền Sửa, ẩn cột Chỉnh sửa
-        if (!Controller.Admin.PermissionService.canEdit("Don hang")) {
-            dataTable.getColumnModel().getColumn(8).setMinWidth(0);
-            dataTable.getColumnModel().getColumn(8).setMaxWidth(0);
-            dataTable.getColumnModel().getColumn(8).setWidth(0);
-        }
 
         rightHeader.add(btnDelete);
         rightHeader.add(cbFilter);
@@ -498,6 +492,15 @@ public class ProcurementPanel extends javax.swing.JPanel {
         // Prevent sorting on checkbox and edit button columns
         sorter.setSortable(0, false);
         sorter.setSortable(8, false);
+
+        // Nếu không có quyền Sửa, ẩn cột Chỉnh sửa.
+        // (Trước đây đoạn này chạy trước khi tạo dataTable → NullPointerException
+        //  với tài khoản không có quyền sửa đơn hàng.)
+        if (!Controller.Admin.PermissionService.canEdit("Don hang")) {
+            dataTable.getColumnModel().getColumn(8).setMinWidth(0);
+            dataTable.getColumnModel().getColumn(8).setMaxWidth(0);
+            dataTable.getColumnModel().getColumn(8).setWidth(0);
+        }
 
         // Search Bar
         JPanel searchPanel = new JPanel(new BorderLayout());

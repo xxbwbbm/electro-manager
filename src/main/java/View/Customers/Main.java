@@ -56,7 +56,7 @@ public class Main extends javax.swing.JFrame {
             @Override
             protected void done() {
                 mainBody.removeAll();
-                mainBody.add(com);
+                mainBody.add(View.Common.UiKit.page(com)); // khung trang + chuẩn hoá giao diện
                 mainBody.repaint();
                 mainBody.revalidate();
                 loadingOverlay.hideLoading();
@@ -78,15 +78,17 @@ public class Main extends javax.swing.JFrame {
 
     public Main() {
         initComponents();
+        View.Common.UiKit.installAutoPolish();
         this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle(View.Common.AuthLayout.APP_NAME + " · Cửa hàng");
 
         // --- Cập nhật tên người đăng nhập ---
         String fullname = Controller.SignIn.AuthProcess.getFullNameFromToken();
-        if (fullname == null || fullname.isEmpty()) {
-            fullname = "Khách hàng mới";
+        if (fullname == null || fullname.isEmpty() || "User".equals(fullname)) {
+            fullname = "Khách";
         }
         menu1.setFullName(fullname);
+        menu1.setRoleText(Common.TokenManager.getLocalToken() == null ? "Chưa đăng nhập" : "Khách hàng");
 
         // --- Cập nhật danh sách mục menu ---
         menu1.setMenu(new String[]{

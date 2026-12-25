@@ -119,34 +119,10 @@ public class WarrantyPanel extends javax.swing.JPanel {
         pnlSearchCard.add(imeiField, gbc);
 
         gbc.gridx = 1; gbc.weightx = 0.2;
-        confirmButton = new JButton("Xác nhận") {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(79, 70, 229));
-                g2.fill(new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 10, 10));
-                g2.dispose();
-                super.paintComponent(g);
-            }
-        };
-        confirmButton.setFont(new Font("Roboto", Font.BOLD, 14));
-        confirmButton.setForeground(Color.WHITE);
-        confirmButton.setFocusPainted(false);
-        confirmButton.setContentAreaFilled(false);
-        confirmButton.setBorder(new EmptyBorder(8, 20, 8, 20));
-        confirmButton.setPreferredSize(new Dimension(120, 36));
+        confirmButton = new JButton("Tra cứu");
+        Common.AppTheme.primary(confirmButton);
+        confirmButton.setPreferredSize(new Dimension(120, 38));
         confirmButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        confirmButton.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                confirmButton.setBackground(new Color(0, 105, 217));
-            }
-            @Override
-            public void mouseExited(MouseEvent e) {
-                confirmButton.setBackground(new Color(79, 70, 229));
-            }
-        });
         confirmButton.addActionListener(this::confirmButtonActionPerformed);
         pnlSearchCard.add(confirmButton, gbc);
 

@@ -37,13 +37,13 @@ public class ProductCard extends javax.swing.JPanel {
         
         // Bo góc viền nhẹ nhàng
         this.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-            javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 230, 230), 1, true),
+            javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0xE4E7EE), 1, true),
             javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5)
         ));
 
         // Format tên sản phẩm
         jLabel1.setFont(new java.awt.Font("Roboto", java.awt.Font.BOLD, 14));
-        jLabel1.setForeground(new java.awt.Color(40, 40, 40));
+        jLabel1.setForeground(Common.AppTheme.INK);
         
         // Format giá bán
         productCost.setFont(new java.awt.Font("Roboto", java.awt.Font.BOLD, 16));
@@ -51,7 +51,7 @@ public class ProductCard extends javax.swing.JPanel {
         
         // Format lượt bán
         soldCounted.setFont(new java.awt.Font("Roboto", java.awt.Font.PLAIN, 12));
-        soldCounted.setForeground(new java.awt.Color(120, 120, 120)); // Xám nhạt
+        soldCounted.setForeground(Common.AppTheme.MUTED);
         
         // Căn giữa hình ảnh
         productImage.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -104,7 +104,7 @@ public class ProductCard extends javax.swing.JPanel {
             @Override
             public void mouseEntered(java.awt.event.MouseEvent e) {
                 setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                    javax.swing.BorderFactory.createLineBorder(new java.awt.Color(160, 160, 160), 1, true), // Viền xám khi hover
+                    javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0xA5B4FC), 1, true), // viền chàm nhạt khi hover
                     javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5)
                 ));
                 targetImgSize = 195; // Phóng to lên 195px
@@ -113,7 +113,7 @@ public class ProductCard extends javax.swing.JPanel {
             @Override
             public void mouseExited(java.awt.event.MouseEvent e) {
                 setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                    javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 230, 230), 1, true),
+                    javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0xE4E7EE), 1, true),
                     javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5)
                 ));
                 targetImgSize = 180; // Thu về 180px
