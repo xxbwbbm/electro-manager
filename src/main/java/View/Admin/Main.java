@@ -35,7 +35,7 @@ public class Main extends javax.swing.JFrame {
             @Override
             protected void done() {
                 mainBody.removeAll();
-                mainBody.add(com);
+                mainBody.add(View.Common.UiKit.page(com)); // khung trang + chuẩn hoá giao diện
                 mainBody.repaint();
                 mainBody.revalidate();
                 loadingOverlay.hideLoading();
@@ -52,15 +52,17 @@ public class Main extends javax.swing.JFrame {
 
     public Main() {
         initComponents();
+        View.Common.UiKit.installAutoPolish();
         this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setTitle(View.Common.AuthLayout.APP_NAME + " · Quản trị");
 
         // --- Cập nhật tên người đăng nhập ---
         String fullname = Controller.SignIn.AuthProcess.getFullNameFromToken();
-        if (fullname == null || fullname.isEmpty()) {
+        if (fullname == null || fullname.isEmpty() || "User".equals(fullname)) {
             fullname = "Quản trị viên";
         }
         menu1.setFullName(fullname);
+        menu1.setRoleText("Quản trị viên");
 
         // --- Load quyền từ DB ---
         Controller.Admin.PermissionService.loadPermissions();
