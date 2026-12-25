@@ -11,7 +11,13 @@
 |---|---|
 | ![Đăng nhập](docs/screenshots/sign-in.png) | ![Đăng ký](docs/screenshots/register.png) |
 
+| Quản trị: tồn kho chi nhánh | Quản trị: lập hoá đơn tại quầy |
+|---|---|
+| ![Tồn kho](docs/screenshots/admin-inventory.png) | ![Lập hoá đơn](docs/screenshots/admin-create-invoice.png) |
+
 ![Trang chủ khách hàng](docs/screenshots/customer-home.png)
+
+> Ảnh chụp từ dữ liệu mẫu.
 
 ---
 
@@ -173,20 +179,49 @@ App.Launcher
 
 ## Giao diện (design system)
 
-Toàn bộ token giao diện nằm ở [`Common/AppTheme.java`](src/main/java/Common/AppTheme.java) và [`themes/FlatLightLaf.properties`](src/main/resources/themes/FlatLightLaf.properties).
+Giao diện có ba lớp. Mọi màn hình đều đi qua cả ba lớp, nên màu sắc, nút, bảng và khung đều đồng bộ, kể cả các màn hình do từng thành viên viết riêng bằng GUI Builder.
 
-- **Ý tưởng:** lấy cảm hứng từ bo mạch in (PCB) của chính mặt hàng mà cửa hàng bán. Khung điều hướng dùng nền "board" màu chàm đậm. Đường mạch màu đồng là điểm nhấn duy nhất, chỉ xuất hiện ở màn hình đăng nhập. Vùng làm việc dùng tông slate trung tính để dữ liệu nổi bật.
-- **Màu:** `#4F46E5` (chính), `#1E1B4B` (board), `#0F172A` (chữ), `#64748B` (chữ phụ), `#E2E8F0` (đường kẻ), `#C08A4F` (đồng). Màu đỏ `#DC2626` chỉ dùng cho thao tác xoá.
-- **Chữ:** Roboto cho toàn bộ ứng dụng, thang cỡ 12 / 14 / 16 / 22 / 30.
-- **Nút:** chỉ có 3 vai trò: chính, phụ, nguy hiểm (`AppTheme.primary/secondary/danger`, `UIUtils.styleButton`).
+| Lớp | File | Vai trò |
+|---|---|---|
+| Token | [`Common/AppTheme.java`](src/main/java/Common/AppTheme.java), [`themes/FlatLightLaf.properties`](src/main/resources/themes/FlatLightLaf.properties) | Bảng màu, font Roboto, bo góc, kiểu mặc định của FlatLaf |
+| Khung | [`View/Common/SideNav.java`](src/main/java/View/Common/SideNav.java), [`Icons.java`](src/main/java/View/Common/Icons.java), [`AuthLayout.java`](src/main/java/View/Common/AuthLayout.java) | Menu trái có icon, chip người dùng, khung màn hình đăng nhập/đăng ký |
+| Chuẩn hoá | [`View/Common/UiKit.java`](src/main/java/View/Common/UiKit.java) | Bọc mỗi màn hình vào khung trang chuẩn và tự áp quy tắc bên dưới |
 
-Khi tạo màn hình mới:
+**Ý tưởng:** lấy cảm hứng từ bo mạch in (PCB), đúng mặt hàng mà cửa hàng bán. Khung điều hướng dùng nền "board" màu chàm đậm. Đường mạch màu đồng chỉ xuất hiện ở màn hình đăng nhập. Vùng làm việc dùng tông slate trung tính để dữ liệu là trọng tâm.
+
+**Màu:**
+
+| Vai trò | Mã màu |
+|---|---|
+| Nền trang | `#F4F6FB` |
+| Thẻ (card) | `#FFFFFF`, viền `#E4E7EE`, bo góc 14px |
+| Thao tác chính | `#4F46E5` |
+| Board (menu trái) | `#1E1B4B` |
+| Chữ | `#0F172A`, chữ phụ `#64748B` |
+| Đỏ | `#DC2626`, chỉ dùng cho thao tác nguy hiểm |
+
+**Quy tắc `UiKit` áp tự động:**
+
+- **Nút**: chỉ có 3 vai trò, suy ra từ nhãn nút.
+  - *Chính* (nền chàm): Thêm, Lưu, Tạo, Áp dụng, Xác nhận, Đặt hàng…
+  - *Nguy hiểm* (viền đỏ): Xoá, Khoá, Huỷ đơn.
+  - *Phụ* (viền xám): những nút còn lại, như Làm mới, Lọc, Tìm, Huỷ.
+- **Bảng**:
+  - Header nền xám nhạt, chữ đậm, cao 40px. Mỗi hàng cao 38px, chỉ kẻ đường ngang.
+  - Chữ căn trái, số và tiền căn phải.
+  - Cột "Trạng thái" hiển thị dạng huy hiệu (badge): xanh lá (hoạt động/hoàn thành), vàng (chờ/chưa…), chàm (đang giao/đã duyệt), đỏ (huỷ/khoá/hết hạn).
+  - Nút trong ô (Sửa, Chi tiết, Xoá) dùng kiểu viền mảnh.
+- **Khung**: mỗi màn hình là một thẻ trắng trên nền trang. Khối có `TitledBorder` được chuyển thành thẻ có tiêu đề bên trong.
+- **Chữ**: tiêu đề trang 20px đậm. Dòng "Cập nhật lúc…" là chú thích 12px màu xám.
+- **Chip lọc** (`JToggleButton`): dạng viên thuốc (pill). Chip đang chọn có nền chàm, chữ trắng.
+- **Hộp thoại** `JDialog` tự tạo cũng được chuẩn hoá theo các quy tắc trên. `JOptionPane` giữ kiểu FlatLaf mặc định.
+
+Khi tạo màn hình mới, chỉ cần dùng component Swing bình thường, `UiKit` sẽ lo phần kiểu dáng. Nếu muốn chỉ định vai trò nút hoặc bỏ qua chuẩn hoá:
 
 ```java
-JButton save = new JButton("Lưu");
-AppTheme.primary(save);
+UiKit.role(btnAdd, "primary");                        // ép vai trò nút
+myCustomChart.putClientProperty(UiKit.SKIP, true);    // giữ nguyên kiểu tự vẽ
 title.setFont(AppTheme.font(Font.BOLD, AppTheme.SIZE_TITLE));
-panel.setBackground(AppTheme.SURFACE);
 ```
 
 ## Công cụ cho lập trình viên

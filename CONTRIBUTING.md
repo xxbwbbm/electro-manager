@@ -35,7 +35,7 @@ Không dùng các message chung chung như `update`, `update develop`, `ud`.
 - **Không hard-code** mật khẩu, URL CSDL hay tài khoản email. Mọi cấu hình đi qua `ConfigHelper`.
 - SQL luôn dùng `PreparedStatement` với tham số `?`, không nối chuỗi đầu vào của người dùng.
 - Mở kết nối bằng try-with-resources. Thao tác ghi nhiều bảng phải đặt trong transaction và rollback khi lỗi.
-- Màu sắc và font lấy từ `Common.AppTheme`. Không tự đặt `new Color(...)` hay tên font mới.
+- Màu sắc và font lấy từ `Common.AppTheme`. Không tự đặt `new Color(...)` hay tên font mới, và không tự vẽ nút (`paintComponent`): `View.Common.UiKit` đã tự định dạng nút, bảng và khung theo design system.
 - Không commit `target/`, `*.class`, cấu hình IDE cá nhân hoặc `config/application.properties`.
 
 ## File `.form` (NetBeans GUI Builder)
