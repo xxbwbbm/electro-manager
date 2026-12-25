@@ -23,6 +23,11 @@ public class Menu extends javax.swing.JPanel {
     public Menu() {
         initComponents();
         setOpaque(false);
+        // Thương hiệu: logo + tên ứng dụng, căn trái thẳng hàng với các mục menu
+        jLabel1.setText(View.Common.AuthLayout.APP_NAME);
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel1.setIconTextGap(12);
+        jLabel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 22, 0, 0));
         jPanel1.setOpaque(false);
     }
 
@@ -41,11 +46,11 @@ public class Menu extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         listMenu1 = new View.Customers.ListMenu();
 
-        jLabel1.setFont(new java.awt.Font("Roboto", 1, 22)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Default/Icon/logo.png"))); // NOI18N
-        jLabel1.setText("Xin chào");
+        jLabel1.setText("Electro Manager");
         jLabel1.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -104,6 +109,11 @@ public class Menu extends javax.swing.JPanel {
 
     public void setFullName(String name) {
         listMenu1.setFullName(name);
+    }
+
+    /** Dòng phụ dưới tên người dùng ở chân menu (vd: "Quản trị viên"). */
+    public void setRoleText(String role) {
+        listMenu1.setRoleText(role);
     }
 
     public void setMenu(String[] items) {
