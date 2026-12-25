@@ -46,24 +46,18 @@ public class UserOptionPanel extends javax.swing.JPanel {
             public java.awt.Component getListCellRendererComponent(javax.swing.JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 java.awt.Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
                 
-                setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 10, 8, 10));
-                
-                if (index == hoveredIndex) {
-                    if ("Đăng xuất".equals(value)) {
-                        setBackground(new java.awt.Color(220, 38, 38)); // Red
-                        setForeground(java.awt.Color.WHITE);
-                    } else if (value != null && !value.toString().trim().isEmpty()) {
-                        setBackground(new java.awt.Color(0, 120, 215)); // Blue
-                        setForeground(java.awt.Color.WHITE);
-                    } else {
-                        setBackground(java.awt.Color.WHITE);
-                        setForeground(java.awt.Color.BLACK);
-                    }
-                } else {
-                    setBackground(java.awt.Color.WHITE);
-                    setForeground(java.awt.Color.BLACK);
-                }
-                
+                setBorder(javax.swing.BorderFactory.createEmptyBorder(9, 14, 9, 14));
+                setFont(Common.AppTheme.font(java.awt.Font.PLAIN, 14));
+
+                // Hover nhẹ (nền chàm rất nhạt) thay cho nền xanh/đỏ đặc; "Đăng xuất" luôn chữ đỏ
+                boolean logout = "Đăng xuất".equals(value);
+                boolean blank = value == null || value.toString().trim().isEmpty();
+                setBackground(index == hoveredIndex && !blank
+                        ? (logout ? new java.awt.Color(0xFEF2F2) : Common.AppTheme.PRIMARY_SOFT)
+                        : java.awt.Color.WHITE);
+                setForeground(logout ? Common.AppTheme.DANGER
+                        : index == hoveredIndex ? Common.AppTheme.BOARD : Common.AppTheme.TEXT);
+
                 return c;
             }
         });

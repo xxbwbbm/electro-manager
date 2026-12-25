@@ -244,9 +244,9 @@ public class ProductPanel extends javax.swing.JPanel {
         
         // Build sections
         java.util.Map<String, java.util.List<Model.SanPham>> sections = new java.util.LinkedHashMap<>();
-        sections.put("  GỢI Ý DÀNH CHO BẠN", randomProducts);
-        sections.put("  TOP SẢN PHẨM BÁN CHẠY", topSellingProducts);
-        sections.put("  SĂN HÀNG SIÊU RẺ", cheapestProducts);
+        sections.put("Gợi ý cho bạn", randomProducts);
+        sections.put("Bán chạy nhất", topSellingProducts);
+        sections.put("Giá tốt hôm nay", cheapestProducts);
         
         updateProductGridMultiSection(sections);
     }
@@ -303,26 +303,22 @@ public class ProductPanel extends javax.swing.JPanel {
             }
 
             // Add section title
+            // Tiêu đề khu vực: chữ đậm màu mực + vạch nhấn ngắn bên trái (thay cho gạch chân gradient full-width)
             javax.swing.JLabel sectionTitle = new javax.swing.JLabel(title) {
                 @Override
                 protected void paintComponent(Graphics g) {
                     Graphics2D g2 = (Graphics2D) g.create();
                     g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                    // Draw gradient bottom border
-                    int w = getWidth();
-                    int h = getHeight();
-                    java.awt.GradientPaint gp = new java.awt.GradientPaint(
-                        0, h - 3, ACCENT_PRIMARY, w, h - 3, ACCENT_SECONDARY);
-                    g2.setPaint(gp);
-                    g2.fillRect(0, h - 3, w, 3);
+                    g2.setColor(Common.AppTheme.PRIMARY);
+                    g2.fillRoundRect(0, (getHeight() - 18) / 2, 4, 18, 4, 4);
                     g2.dispose();
                     super.paintComponent(g);
                 }
             };
-            sectionTitle.setFont(new Font("Roboto", Font.BOLD, 16));
-            sectionTitle.setForeground(ACCENT_PRIMARY);
-            sectionTitle.setPreferredSize(new java.awt.Dimension(200, 44));
-            sectionTitle.setBorder(new EmptyBorder(8, 4, 8, 4));
+            sectionTitle.setFont(new Font("Roboto", Font.BOLD, 18));
+            sectionTitle.setForeground(Common.AppTheme.INK);
+            sectionTitle.setPreferredSize(new java.awt.Dimension(200, 48));
+            sectionTitle.setBorder(new EmptyBorder(12, 14, 8, 4));
             sectionTitle.setOpaque(false);
             sectionTitle.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
             

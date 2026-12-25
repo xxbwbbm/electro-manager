@@ -781,31 +781,22 @@ public class UserAccountPanel extends javax.swing.JPanel {
         return pf;
     }
 
+    /**
+     * Nút theo design system. Tham số màu cũ được giữ để không phải sửa các chỗ gọi;
+     * vai trò (chính / phụ / nguy hiểm) được suy ra từ màu: đỏ → phụ (vd: "Nhập lại"),
+     * còn lại → chính.
+     */
     private JButton createStyledButton(String text, Color baseColor, Color hoverColor) {
-        JButton btn = new JButton(text) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                if (getModel().isPressed()) {
-                    g2.setColor(hoverColor.darker());
-                } else if (getModel().isRollover()) {
-                    g2.setColor(hoverColor);
-                } else {
-                    g2.setColor(baseColor);
-                }
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 12, 12);
-                g2.dispose();
-                super.paintComponent(g);
-            }
-        };
-        btn.setFont(new Font("Roboto", Font.BOLD, 13));
-        btn.setForeground(Color.WHITE);
-        btn.setContentAreaFilled(false);
-        btn.setBorderPainted(false);
+        JButton btn = new JButton(text);
+        boolean reddish = baseColor != null && baseColor.getRed() > 180 && baseColor.getGreen() < 120;
+        if (reddish) {
+            Common.AppTheme.secondary(btn);
+        } else {
+            Common.AppTheme.primary(btn);
+        }
         btn.setFocusPainted(false);
         btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        btn.setBorder(BorderFactory.createEmptyBorder(8, 20, 8, 20));
+        btn.setMargin(new java.awt.Insets(8, 20, 8, 20));
         return btn;
     }
 

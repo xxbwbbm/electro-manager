@@ -36,7 +36,7 @@ public class VoucherPanel extends javax.swing.JPanel {
     private static final SimpleDateFormat SDF = new SimpleDateFormat("dd/MM/yyyy");
 
     // Colors & Theme (Modern Shopee Palette)
-    private static final Color SHOPEE_ORANGE = new Color(238, 77, 45);
+    private static final Color SHOPEE_ORANGE = Common.AppTheme.PRIMARY; // đồng bộ màu nhấn chính (trước: cam)
     private static final Color GOLD_DARK = new Color(184, 134, 11);
     private static final Color GOLD_LIGHT = new Color(244, 208, 63);
     private static final Color TEXT_DARK = new Color(51, 65, 85);

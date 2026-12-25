@@ -224,7 +224,7 @@ public class PacketPanel extends javax.swing.JPanel {
         lblTotalText.setFont(new Font("Roboto", Font.BOLD, 16));
         lblTotalVal = new JLabel("0đ");
         lblTotalVal.setFont(new Font("Roboto", Font.BOLD, 22));
-        lblTotalVal.setForeground(new Color(26, 115, 232));
+        lblTotalVal.setForeground(new Color(79, 70, 229));
 
         totalRow.add(lblTotalText, BorderLayout.WEST);
         totalRow.add(lblTotalVal, BorderLayout.EAST);
@@ -403,33 +403,18 @@ public class PacketPanel extends javax.swing.JPanel {
         return border;
     }
 
+    /** Nút chính theo design system (trước đây là nút gradient tự vẽ, mỗi nút một màu). */
     private static class GradientButton extends JButton {
-        private Color color1 = new Color(106, 76, 156);
-        private Color color2 = new Color(230, 190, 210);
-
         public GradientButton(String text) {
             super(text);
-            setContentAreaFilled(false);
+            Common.AppTheme.primary(this);
             setFocusPainted(false);
-            setBorder(new EmptyBorder(10, 20, 10, 20));
-            setForeground(Color.WHITE);
+            setMargin(new java.awt.Insets(10, 20, 10, 20));
             setCursor(new Cursor(Cursor.HAND_CURSOR));
         }
 
         public GradientButton(String text, Color c1, Color c2) {
             this(text);
-            this.color1 = c1;
-            this.color2 = c2;
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            Graphics2D g2d = (Graphics2D) g;
-            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            GradientPaint gp = new GradientPaint(0, 0, color1, getWidth(), 0, color2);
-            g2d.setPaint(gp);
-            g2d.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
-            super.paintComponent(g);
         }
     }
 
